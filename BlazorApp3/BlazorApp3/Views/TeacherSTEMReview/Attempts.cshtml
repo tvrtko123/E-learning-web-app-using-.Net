@@ -1,0 +1,78 @@
+﻿@model List<BlazorApp3.Models.StudentSTEMAttempt>
+
+@{
+    ViewData["Title"] = "Student Attempts";
+    var studentId = ViewBag.StudentId;
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+    var stemTestingActivityId = ViewBag.STEMTestingActivityId;
+
+    string backController = ""; // default
+    string backAction = "";
+
+    if (ViewBag.ReturnTo == "TeacherSTEMReview")
+    {
+        backController = "TeacherSTEMReview";
+        backAction = "Students";
+    }
+    else if (ViewBag.ReturnTo == "StudentScore")
+    {
+        backController = "StudentScore";
+        backAction = "CourseDetails";
+    }
+}
+
+<h1>Rezultati studenta @studentId</h1>
+<hr />
+<a asp-controller="@backController"
+   asp-route-studentId="@studentId"
+   asp-action="@backAction"
+   asp-route-id="@stemTestingActivityId"
+   asp-route-activityId="@activityId"
+   asp-route-courseId="@courseId"
+   asp-route-learningModuleId="@learningModuleId"
+   asp-route-sourceController="@sourceController"
+   class="btn btn-secondary">
+    Natrag
+</a>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Datum</th>
+            <th>Bodovi</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var attempt in Model)
+        {
+            <tr>
+                <td>@attempt.AttemptNumber</td>
+                <td>@attempt.AttemptDate.ToLocalTime().ToString("g")</td>
+                <td>
+                    @(attempt.TeacherScoreOverride ?? attempt.Score)
+                    @if (attempt.TeacherScoreOverride != null)
+                    {
+                        <span class="text-muted hide-on-mobile">(Nastavnik)</span>
+                    }
+                </td>
+                <td>
+                    <a asp-controller="TeacherSTEMReview"
+                       asp-action="ReviewAttempt"
+                       asp-route-id="@attempt.IDAttempt"
+                       asp-route-activityId="@activityId"
+                       asp-route-courseId="@courseId"
+                       asp-route-learningModuleId="@learningModuleId"
+                       asp-route-sourceController="@sourceController"
+                       class="btn btn-outline-primary">
+                        Pregled
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

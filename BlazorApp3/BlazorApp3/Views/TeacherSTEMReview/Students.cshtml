@@ -1,0 +1,150 @@
+﻿@model List<BlazorApp3.Models.User>
+
+@{
+    ViewData["Title"] = "Pregled aktivnosti";
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+    var stemTestingActivityId = ViewBag.STEMTestingActivityId;
+    var paginationModel = new
+    {
+        Page = ViewBag.Page ?? 1,
+        TotalPages = ViewBag.TotalPages ?? 1,
+        SearchString = ViewBag.SearchString ?? "",
+        SourceController = ViewBag.SourceController ?? "",
+        SortOrder = ViewBag.CurrentSortOrder ?? "id_asc",
+        BaseUrl = Url.Action("Students", "TeacherSTEMReview", new {
+            id = ViewBag.STEMTestingActivityId,
+            activityId = ViewBag.ActivityId,
+            courseId = ViewBag.CourseId,
+            learningModuleId = ViewBag.LearningModuleId,
+            sourceController = ViewBag.SourceController,
+            sourceAction = ViewBag.SourceAction,
+            returnTo = ViewBag.ReturnTo
+        })
+    };
+}
+
+<h1>Pregled aktivnosti</h1>
+<hr />
+<a asp-controller="STEMTestingActivity"
+   asp-action="Index"
+   asp-route-activityId="@activityId"
+   asp-route-courseId="@courseId"
+   asp-route-learningModuleId="@learningModuleId"
+   asp-route-sourceController="@sourceController"
+   asp-route-returnTo="TeacherSTEMReview"
+   class="btn btn-secondary">
+    Natrag
+</a>
+<p>
+    <form method="get" class="form-inline mb-2">
+        <input type="hidden" name="id" value="@ViewBag.STEMTestingActivityId" />
+        <input type="hidden" name="activityId" value="@ViewBag.ActivityId" />
+        <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
+        <input type="hidden" name="learningModuleId" value="@ViewBag.LearningModuleId" />
+        <input type="hidden" name="sourceController" value="@ViewBag.SourceController" />
+        <input type="hidden" name="sourceAction" value="@ViewBag.SourceAction" />
+        <input type="hidden" name="returnTo" value="@ViewBag.ReturnTo" />
+
+        <div class="input-group" style="max-width: 600px;">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   placeholder="Pretraži..."
+                   class="form-control"
+                   aria-label="Search" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Traži</button>
+                <a asp-action="Students" asp-route-id="@ViewBag.STEMTestingActivityId" asp-route-activityId="@ViewBag.ActivityId" asp-route-courseId="@ViewBag.CourseId" asp-route-learningModuleId="@ViewBag.LearningModuleId" asp-route-sourceController="@ViewBag.SourceController" asp-route-sourceAction="@ViewBag.SourceAction" class="btn btn-secondary">Očisti</a>
+            </div>
+        </div>
+    </form>
+</p>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Students"
+                   asp-route-id="@ViewBag.STEMTestingActivityId"
+                   asp-route-activityId="@ViewBag.ActivityId"
+                   asp-route-courseId="@ViewBag.CourseId"
+                   asp-route-learningModuleId="@ViewBag.LearningModuleId"
+                   asp-route-sourceController="@ViewBag.SourceController"
+                   asp-route-sourceAction="@ViewBag.SourceAction"
+                   asp-route-searchString="@ViewBag.SearchString"
+                   asp-route-sortOrder="@(ViewBag.CurrentSortOrder == "id_asc" ? "id_desc" : "id_asc")">
+                    ID
+                </a>
+                @if (ViewBag.CurrentSortOrder == "id_asc")
+                {
+                    <span>&#9660;</span>
+                }
+                else if (ViewBag.CurrentSortOrder == "id_desc")
+                {
+                    <span>&#9650;</span>
+                }
+                else
+                {
+                    <span>&#8693;</span> <!-- ↡ -->
+                }
+            </th>
+            <th>
+                <a asp-action="Students"
+                   asp-route-id="@ViewBag.STEMTestingActivityId"
+                   asp-route-activityId="@ViewBag.ActivityId"
+                   asp-route-courseId="@ViewBag.CourseId"
+                   asp-route-learningModuleId="@ViewBag.LearningModuleId"
+                   asp-route-sourceController="@ViewBag.SourceController"
+                   asp-route-sourceAction="@ViewBag.SourceAction"
+                   asp-route-searchString="@ViewBag.SearchString"
+                   asp-route-sortOrder="@(ViewBag.CurrentSortOrder == "prezime_asc" ? "prezime_desc" : "prezime_asc")">
+                    Prezime
+                </a>
+                @if (ViewBag.CurrentSortOrder == "prezime_asc")
+                {
+                    <span>&#9660;</span>
+                }
+                else if (ViewBag.CurrentSortOrder == "prezime_desc")
+                {
+                    <span>&#9650;</span>
+                }
+                else
+                {
+                    <span>&#8693;</span> <!-- ↡ -->
+                }
+            </th>
+            <th>Ime</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Iduser</td>
+                <td>@student.Prezime</td>
+                <td>@student.Ime</td>
+                <td>
+                    <a asp-controller="TeacherSTEMReview"
+                       asp-action="Attempts"
+                       asp-route-studentId="@student.Iduser"
+                       asp-route-stemTestingActivityId="@stemTestingActivityId"
+                       asp-route-activityId="@activityId"
+                       asp-route-courseId="@courseId"
+                       asp-route-learningModuleId="@learningModuleId"
+                       asp-route-sourceController="@sourceController"
+                       asp-route-returnTo="TeacherSTEMReview"
+                       class="btn btn-outline-primary btn-sm">
+                        Pregledaj
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("_Pagination", paginationModel)

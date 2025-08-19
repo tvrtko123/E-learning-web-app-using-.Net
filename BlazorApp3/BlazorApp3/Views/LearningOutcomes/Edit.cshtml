@@ -1,0 +1,45 @@
+﻿@model BlazorApp3.Models.LMLearningOutcome
+
+@{
+    ViewBag.Title = "Uredi ishod učenja";
+    int moduleId = ViewBag.ModuleId ?? 0;
+    int courseId = ViewBag.CourseId ?? 0;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Uredi ishod učenja</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="IdlmLearningOutcomes" />
+            <input type="hidden" asp-for="Lmid" />
+            <input type="hidden" name="sourceController" value="@sourceController" />
+            <input type="hidden" name="courseId" value="@courseId" />
+
+            <div class="form-group">
+                <label>Naziv</label>
+                <input asp-for="LearningOutcome" class="form-control">
+                <span asp-validation-for="LearningOutcome" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Rang</label>
+                <input asp-for="RankLO" class="form-control" type="number" />
+                <span asp-validation-for="RankLO" class="text-danger"></span>
+            </div>
+            <br />
+            <a asp-action="Index"
+               asp-route-moduleId="@Model.Lmid"
+               asp-route-courseId="@courseId"
+               asp-route-sourceController="@ViewBag.SourceController"
+               class="btn btn-secondary">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Spremi</button>           
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

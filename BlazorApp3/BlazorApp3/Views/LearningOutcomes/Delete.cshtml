@@ -1,0 +1,42 @@
+﻿@model BlazorApp3.Models.LMLearningOutcome
+
+@{
+    ViewBag.Title = "Izbriši ishod učenja";
+    int moduleId = ViewBag.ModuleId ?? 0;
+    int courseId = ViewBag.CourseId ?? 0;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h2>Jeste li sigurni da želite izbrisati ishod učenja?</h2>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            Naziv
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.LearningOutcome)
+        </dd>
+        <dt class="col-sm-2">
+            Rang
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.RankLO)
+        </dd>
+    </dl>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" name="id" value="@Model.IdlmLearningOutcomes" />
+        <input type="hidden" name="moduleId" value="@moduleId" />
+        <input type="hidden" name="courseId" value="@courseId" />
+        <input type="hidden" value="@sourceController" name="sourceController" />
+
+        <a asp-action="Index"
+           asp-route-moduleId="@moduleId"
+           asp-route-courseId="@courseId"
+           asp-route-sourceController="@ViewBag.SourceController"
+           class="btn btn-secondary">Otkaži</a>
+
+        <button type="submit" class="btn btn-danger">Izbriši</button>
+    </form>
+</div>

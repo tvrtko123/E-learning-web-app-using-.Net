@@ -1,0 +1,61 @@
+﻿@model BlazorApp3.Models.LearningModuleConcept
+
+@{
+    ViewData["Title"] = "Uredi koncept";
+    var courseId = ViewBag.CourseId;
+    var moduleId = ViewBag.ModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Uredi koncept</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="IdlearningModuleConcepts" />
+            <input type="hidden" name="moduleId" value="@moduleId" />
+            <input type="hidden" name="courseId" value="@courseId" />
+            <input type="hidden" value="@sourceController" name="sourceController" />
+            <input type="hidden" asp-for="Lmid" value="@ViewBag.ModuleId" />
+            <input type="hidden" asp-for="FileName" />
+
+            <div class="form-group">
+                <label asp-for="ConceptName">Naziv</label>
+                <input asp-for="ConceptName" class="form-control" />
+                <span asp-validation-for="ConceptName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Trenutna datoteka:</label>
+                @if (!string.IsNullOrEmpty(Model.FileName))
+                {
+                    <p style="color: slategrey; font-size: small;">@Model.FileName</p>
+                }
+                else
+                {
+                    <p style="color: slategrey; font-size: small;">No file uploaded.</p>
+                }
+            </div>
+
+            <div class="form-group">
+                <label>Učitaj novu datoteku</label>
+                <input type="file" name="file" class="form-control" />
+            </div>
+            <br />
+            <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningModulesConcepts" asp-action="Index" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Spremi</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelector("form").addEventListener("submit", function (event) {
+            if (!this.checkValidity()) {
+                console.log("Form validation failed.");
+                event.preventDefault();
+            }
+        });
+    });
+</script>

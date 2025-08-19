@@ -1,0 +1,73 @@
+﻿@model BlazorApp3.ViewModels.TaskEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Task";
+    var stemTestingActivityId = ViewBag.StemTestingActivityId;
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h2>Uredi zadatak</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="IDTATask" />
+            <input type="hidden" asp-for="@stemTestingActivityId" />
+            <input type="hidden" asp-for="@activityId" />
+            <input type="hidden" asp-for="@courseId" />
+            <input type="hidden" asp-for="@learningModuleId" />
+            <input type="hidden" asp-for="@sourceController" />
+
+            <div class="form-group">
+                <label asp-for="TaskName">Naziv</label>
+                <input asp-for="TaskName" class="form-control" />
+                <span asp-validation-for="TaskName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TaskText">Tekst zadatka</label>
+                <textarea asp-for="TaskText" class="form-control" style="min-height: 400px;"></textarea>
+                <span asp-validation-for="TaskText" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="currentImage">Trenutna slika</label>
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <p>
+                        <img src="~/images/@Model.ImagePath" alt="Current Image" style="max-width: 200px;" />
+                    </p>
+                    <input type="hidden" asp-for="ImagePath" /> <!-- Hidden field for ImagePath -->
+                }
+                else
+                {
+                    <p>No image available.</p>
+                }
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Image">Nova slika</label>
+                <input asp-for="Image" type="file" class="form-control" />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ActiveTask" class="control-label">Aktivan</label>
+                <input asp-for="ActiveTask" class="form-check-input" type="checkbox" />
+                <span asp-validation-for="ActiveTask" class="text-danger"></span>
+            </div>
+            <br />           
+            <a asp-action="Index"
+               asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+               asp-route-activityId="@Model.ActivityId"
+               asp-route-courseId="@Model.CourseId"
+               asp-route-learningModuleId="@Model.LearningModuleId"
+               asp-route-sourceController="@Model.SourceController"
+               class="btn btn-secondary">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Spremi</button>
+        </form>
+    </div>
+</div>

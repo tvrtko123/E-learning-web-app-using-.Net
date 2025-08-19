@@ -1,0 +1,82 @@
+﻿@model BlazorApp3.Models.Course
+
+@{
+    ViewData["Title"] = "Uredi kolegij";
+    var teacherError = ViewData.ModelState["selectedTeacherIds"]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+
+<h2>Uredi kolegij @Model.CourseName</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" id="editCourseForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Idcourse" />
+
+            <div class="form-group">
+                <label asp-for="CourseName" class="control-label">Naziv kolegija</label>
+                <input asp-for="CourseName" class="form-control" />
+                <span asp-validation-for="CourseName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="BeginDate" class="control-label">Datum početka</label>
+                <input asp-for="BeginDate" class="form-control" id="beginDateInput" type="text" />
+                <span asp-validation-for="BeginDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description" class="control-label">Opis</label>
+                <textarea asp-for="Description" class="form-control" style="min-height: 300px;"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!-- Teacher Selection -->
+            <div class="form-group">
+                <label class="control-label d-block">Odaberi nastavnike</label>
+                <select id="selectedTeacherIds" name="selectedTeacherIds" class="form-control select2" multiple>
+                    @foreach (var teacher in (IEnumerable<SelectListItem>)ViewData["Teachers"])
+                    {
+                        <option value="@teacher.Value" selected="@teacher.Selected">@teacher.Text</option>
+                    }
+                </select>
+                <span id="teacher-error" class="text-danger @(string.IsNullOrEmpty(teacherError) ? "d-none" : "")">
+                    @(!string.IsNullOrEmpty(teacherError) ? teacherError : "Morate odabrati barem jednog profesora.")
+                </span>
+            </div>
+            <br />
+            <a asp-action="Index" class="btn btn-secondary">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Spremi</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $(".select2").select2({
+                placeholder: "Pretražite nastavnike...",
+                allowClear: true,
+                width: '100%'
+            });
+
+            $("#editCourseForm").on("submit", function (e) {
+                const selected = $("#selectedTeacherIds").val();
+                if (!selected || selected.length === 0) {
+                    e.preventDefault(); // Stop form from submitting
+                    $("#teacher-error").removeClass("d-none"); // Show error
+                } else {
+                    $("#teacher-error").addClass("d-none"); // Hide error if resolved
+                }
+            });
+
+            flatpickr("#beginDateInput", {
+                enableTime: true,
+                dateFormat: "d.m.Y H:i",
+                locale: "hr" // Optional, Croatian localization
+            });
+        });
+    </script>
+}

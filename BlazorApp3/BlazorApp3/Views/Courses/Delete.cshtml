@@ -1,0 +1,36 @@
+﻿@model BlazorApp3.Models.Course
+
+@{
+    ViewData["Title"] = "Izbriši kolegij";
+}
+
+<h2>Jeste li sigurni da želite izbrisati kolegij?</h2>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            Naziv
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CourseName)
+        </dd>
+        <dt class="col-sm-2">
+            Datum početka
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BeginDate)
+        </dd>
+        <dt class="col-sm-2">
+            Opis
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Idcourse" />
+        <a asp-action="Index" class="btn btn-secondary">Natrag</a>
+        <button type="submit" class="btn btn-danger">Izbriši</button>
+    </form>
+</div>

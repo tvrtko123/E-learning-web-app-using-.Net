@@ -1,0 +1,29 @@
+﻿@model BlazorApp3.Models.LearningModuleConcept
+
+@{
+    ViewBag.Title = "Izbriši koncept";
+    int moduleId = ViewBag.ModuleId ?? 0;
+    int courseId = ViewBag.CourseId ?? 0;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Izbriši koncept</h1>
+<hr />
+<h4>Jeste li sigurni da želite izbrisati koncept?</h4>
+
+<div>
+    <strong>Naziv:</strong> @Model.ConceptName
+</div>
+<div>
+    <strong>Datoteka:</strong> @Model.FileName
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.IdlearningModuleConcepts" />
+    <input type="hidden" name="moduleId" value="@moduleId" />
+    <input type="hidden" name="courseId" value="@courseId" />
+    <input type="hidden" value="@sourceController" name="sourceController" />
+    <br />
+    <a asp-action="Index" asp-route-sourceController="@ViewBag.SourceController" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId" class="btn btn-secondary">Otkaži</a>
+    <button type="submit" class="btn btn-danger">Izbriši</button>
+</form>

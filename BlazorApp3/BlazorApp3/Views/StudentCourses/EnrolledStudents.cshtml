@@ -1,0 +1,133 @@
+﻿@model IEnumerable<BlazorApp3.Models.Student>
+
+@{
+    ViewData["Title"] = "Upisani studenti";
+    string courseName = ViewData["CourseName"]?.ToString();
+    int courseId = (int)ViewData["CourseId"];
+    var sourceController = ViewBag.SourceController;
+    var paginationModel = new
+    {
+        Page = ViewBag.Page ?? 1,
+        TotalPages = ViewBag.TotalPages ?? 1,
+        SearchString = ViewBag.SearchString ?? "",
+        SortOrder = "",
+        BaseUrl = Url.Action("EnrolledStudents", new { id = ViewBag.CourseId }),
+        SourceController = ViewBag.SourceController ?? ""
+    };
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h2>Studenti upisani u kolegij @courseName</h2>
+<hr />
+<p>
+    <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="@Context.Request.Query["sourceController"]" asp-action="Index" asp-route-id="@courseId" style="margin-top: 5px;">Natrag na kolegije</a>
+    <a asp-action="AddExistingStudent" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@courseId" class="btn btn-primary" style="margin-top: 5px;">Upiši postojećeg studenta</a>
+    <a asp-action="CreateStudentForCourse" asp-route-sourceController="@ViewBag.SourceController" asp-route-courseId="@courseId" class="btn btn-primary" style="margin-top: 5px;">Dodaj novog studenta</a>
+</p>
+
+<p>
+    <form method="get" class="form-inline mb-2">
+        <div class="input-group" style="max-width: 600px;">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   placeholder="Pretraži..."
+                   class="form-control"
+                   aria-label="Search" />
+            <input type="hidden" name="id" value="@ViewBag.CourseId" />
+            <input type="hidden" value="@sourceController" name="sourceController" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Traži</button>
+                <a asp-action="EnrolledStudents" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@ViewBag.CourseId" class="btn btn-secondary">Očisti</a>
+            </div>
+        </div>
+    </form>
+</p>
+
+<!-- Table -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th class="hide-on-mobile">
+                <a asp-action="EnrolledStudents"
+                   asp-route-id="@ViewBag.CourseId"
+                   asp-route-page="@ViewBag.Page"
+                   asp-route-searchString="@ViewBag.SearchString"
+                   asp-route-sortOrder="@(ViewBag.CurrentSortOrder == "id_asc" ? "id_desc" : "id_asc")"
+                   asp-route-sourceController="@ViewBag.SourceController">
+                    ID
+                </a>
+                @if (ViewBag.CurrentSortOrder == "id_asc")
+                {
+                    <span>&#9660;</span>
+                }
+                else if (ViewBag.CurrentSortOrder == "id_desc")
+                {
+                    <span>&#9650;</span>
+                }
+                else
+                {
+                    <span>&#8693;</span>
+                }
+            </th>
+            <th>
+                <a asp-action="EnrolledStudents"
+                   asp-route-id="@ViewBag.CourseId"
+                   asp-route-page="@ViewBag.Page"
+                   asp-route-searchString="@ViewBag.SearchString"
+                   asp-route-sortOrder="@(ViewBag.CurrentSortOrder == "name_asc" ? "name_desc" : "name_asc")"
+                   asp-route-sourceController="@ViewBag.SourceController">
+                    Prezime
+                </a>
+                @if (ViewBag.CurrentSortOrder == "name_asc")
+                {
+                    <span>&#9660;</span>
+                }
+                else if (ViewBag.CurrentSortOrder == "name_desc")
+                {
+                    <span>&#9650;</span>
+                }
+                else
+                {
+                    <span>&#8693;</span>
+                }
+            </th>
+            <th>Ime</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td class="hide-on-mobile">@student.Idstudent</td>
+                <td>@student.Prezime</td>
+                <td>@student.Ime</td>
+                <td class="btnCol">
+                    <div class="btnRow">
+                        <a asp-action="ConfirmUnenroll" asp-route-sourceController="@ViewBag.SourceController" asp-route-courseId="@courseId" asp-route-studentId="@student.Idstudent" class="btn btn-danger">Ukloni</a>
+                    </div>
+                    <div class="btnRow">
+                        <a asp-controller="StudentScore"
+                           asp-action="CourseDetails"
+                           asp-route-courseId="@ViewBag.CourseId"
+                           asp-route-studentId="@student.Idstudent"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-info">
+                            Ocjene
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination Container -->
+@await Html.PartialAsync("_Pagination", paginationModel)

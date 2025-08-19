@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Dobrodošli";
+    var userId = Context.Request.Cookies["userId"];
+}
+
+<div class="container">
+    <h1>Dobro došli!</h1>
+    <p>
+        Ovaj sustav objedinjava karakteristike Obrazovnih sustava preporučivanja i Sustava za e-vrednovanje znanja. Praćenjem uspješnosti u rješavanju zadataka omogućava praćenje uspješnosti u ostvarivanju ishoda učenja kao i pružanje podrške kroz izradu
+        sljedećih vrsta preporuka:.
+    </p>
+    @* <ul> *@
+    @*     <li> *@
+    @*         preporučivanje suradnika za zajednički rad *@
+    @*     </li> *@
+    @*     <li> *@
+    @*         preporuke za uspješnost rada i rangiranje *@
+    @*     </li> *@
+    @*     <li> *@
+    @*         preporuke za povećanje aktivnosti *@
+    @*     </li> *@
+    @*     <li> *@
+    @*         preporuke sljedećeg koraka *@
+    @*     </li> *@
+    @* </ul> *@
+    @if (userId == null)
+    {
+        <a href="/Accounts/Login" class="btn btn-primary">Log in</a>
+    }
+</div>

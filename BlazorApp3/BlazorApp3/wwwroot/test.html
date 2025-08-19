@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Test POST</title>
+</head>
+<body>
+    <h1>Test API Call</h1>
+    <button onclick="sendTest()">Send Test Request</button>
+
+    <pre id="result"></pre>
+
+    <script>
+        async function sendTest() {
+            const response = await fetch('/api/test/save', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    attemptId: 999,
+                    answers: { "1": "42", "2": "5.5" }
+                })
+            });
+
+            const result = await response.json();
+            document.getElementById('result').innerText = JSON.stringify(result, null, 2);
+        }
+    </script>
+</body>
+</html>

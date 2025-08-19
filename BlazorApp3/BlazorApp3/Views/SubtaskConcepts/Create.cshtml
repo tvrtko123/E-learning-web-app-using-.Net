@@ -1,0 +1,44 @@
+﻿@* @page *@
+@* @model BlazorApp3.Views.SubtaskConcepts.CreateModel *@
+
+@model int
+
+@{
+    ViewData["Title"] = "Pridruži koncept";
+}
+
+<h1>Pridruži koncept</h1>
+<hr />
+<form asp-action="Create" method="post">
+    <input type="hidden" name="subtaskId" value="@ViewBag.SubtaskId" />
+    <input type="hidden" name="taskId" value="@ViewBag.TaskId" />
+    <input type="hidden" name="stemTestingActivityId" value="@ViewBag.STEMTestingActivityId" />
+    <input type="hidden" name="activityId" value="@ViewBag.ActivityId" />
+    <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
+    <input type="hidden" name="learningModuleId" value="@ViewBag.LearningModuleId" />
+    <input type="hidden" value="@ViewBag.SourceController" name="sourceController" />
+
+    <div class="form-group">
+        <label for="selectedConceptId">Select Concept:</label>
+        <select class="form-control" name="selectedConceptId" asp-items="@ViewBag.Concepts">
+            <option value="">-- Odaberi koncept --</option>
+        </select>
+
+        @if (ViewData.ModelState["selectedConceptId"]?.Errors.Count > 0)
+        {
+            <span class="text-danger">@ViewData.ModelState["selectedConceptId"].Errors[0].ErrorMessage</span>
+        }
+    </div>
+    <br />
+    <a asp-action="Index" asp-route-subtaskId="@ViewBag.SubtaskId"
+       asp-route-taskId="@ViewBag.TaskId"
+       asp-route-stemTestingActivityId="@ViewBag.STEMTestingActivityId"
+       asp-route-activityId="@ViewBag.ActivityId"
+       asp-route-courseId="@ViewBag.CourseId"
+       asp-route-learningModuleId="@ViewBag.LearningModuleId"
+       asp-route-sourceController="@ViewBag.SourceController"
+       class="btn btn-secondary">Otkaži</a>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+

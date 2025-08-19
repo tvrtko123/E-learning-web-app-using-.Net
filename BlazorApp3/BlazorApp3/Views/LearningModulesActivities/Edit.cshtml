@@ -1,0 +1,65 @@
+﻿@model BlazorApp3.ViewModels.LmoduleActivityEditViewModel
+
+@{
+    ViewData["Title"] = "Uredi aktivnost";
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Uredi aktivnost</h1>
+<hr />
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdlmoduleActivity" />
+    <input type="hidden" value="@learningModuleId" name="learningModuleId" />
+    <input type="hidden" value="@courseId" name="courseId" />
+    <input type="hidden" value="@sourceController" name="sourceController" />
+
+    <div class="form-group">
+        <label asp-for="Name" class="control-label">Naziv</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description" class="control-label">Opis</label>
+        <textarea asp-for="Description" class="form-control" style="min-height: 400px;"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ActivityTypeId" class="control-label">Tip aktivnosti</label>
+        <select asp-for="ActivityTypeId" class="form-control" asp-items="@(new SelectList(Model.ActivityTypes, "IdactivityType", "Name"))"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="LearningEnvironmentId" class="control-label">Okruženje</label>
+        <select asp-for="LearningEnvironmentId" class="form-control" asp-items="@(new SelectList(Model.LearningEnvironments, "IdlearningEnvironment", "Name"))"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BeginDate" class="control-label">Datum početka</label>
+        <input asp-for="BeginDate" class="form-control" id="beginDateInput" />
+        <span asp-validation-for="BeginDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="EndDate" class="control-label">Datum kraja</label>
+        <input asp-for="EndDate" class="form-control" id="beginDateInput" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Points" class="control-label">Bodovi</label>
+        <input asp-for="Points" class="form-control" type="number" step="0.1" />
+        <span asp-validation-for="Points" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Rank" class="control-label">Rang</label>
+        <input asp-for="Rank" class="form-control" type="number" />
+        <span asp-validation-for="Rank" class="text-danger"></span>
+    </div>
+    <br />
+    <a asp-action="Index" asp-route-sourceController="@ViewBag.SourceController" asp-route-learningModuleId="@learningModuleId" asp-route-courseId="@courseId" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-primary">Spremi</button>
+</form>

@@ -1,0 +1,84 @@
+﻿@model IEnumerable<BlazorApp3.Models.LearningModule>
+
+@{
+    ViewData["Title"] = "Moduli učenja";
+    string courseName = ViewData["CourseName"]?.ToString();
+    var courseId = ViewData["CourseId"];
+    var paginationModel = new
+    {
+        Page = ViewBag.Page ?? 1,
+        TotalPages = ViewBag.TotalPages ?? 1,
+        SearchString = ViewBag.SearchString ?? "",
+        SortOrder = ViewBag.SortOrder ?? "",
+        SourceController = ViewBag.SourceController ?? "",
+        BaseUrl = Url.Action("ViewModules", "LearningModules", new { id = ViewBag.CourseId })
+    };
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h2>Moduli kolegija "@courseName"</h2>
+<hr />
+<p>
+    <a class="btn btn-secondary" asp-action="Index" asp-controller="@ViewBag.SourceController">Natrag na kolegije</a>
+    <a asp-controller="LearningModules" asp-action="CreateForCourse" asp-route-courseId="@courseId" asp-route-sourceController="@ViewBag.SourceController" class="btn btn-primary">
+        Dodaj modul učenja
+    </a>
+</p>
+
+<p>
+    <form method="get" class="form-inline mb-2">
+        <div class="input-group" style="max-width: 600px;">
+            <input type="text" name="searchString" value="@ViewBag.SearchString" placeholder="Pretraži..." class="form-control" />
+            <input type="hidden" name="id" value="@ViewBag.CourseId" />
+            <input type="hidden" name="sourceController" value="@ViewBag.SourceController" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Traži</button>
+                <a asp-route-sourceController="@ViewBag.SourceController" asp-action="ViewModules" asp-route-id="@ViewBag.CourseId" class="btn btn-secondary">Očisti</a>
+            </div>
+        </div>
+    </form>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Modul učenja</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var module in Model)
+        {
+            <tr>
+                <td style="max-width: 240px;">@module.Name</td>
+                <td class="btnCol">
+                    <div class="btnRow">
+                        <a asp-action="Edit" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@module.IdlearningModule" asp-route-courseId="@courseId" class="btn btn-primary">Uredi</a>
+                        <a asp-action="Details" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@module.IdlearningModule" asp-route-courseId="@courseId" class="btn btn-primary">Detalji</a>
+                    </div>
+                    <div class="btnRow">
+                        <a asp-action="Delete" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@module.IdlearningModule" asp-route-courseId="@courseId" class="btn btn-danger">Izbriši</a>
+                        <a class="btn btn-info" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningOutcomes" asp-action="Index" asp-route-moduleId="@module.IdlearningModule" asp-route-courseId="@courseId">
+                            Ishodi učenja
+                        </a>
+                    </div>
+                    <div class="btnRow">   
+                        <a asp-controller="LearningModulesActivities" asp-route-sourceController="@ViewBag.SourceController" asp-action="Index" asp-route-learningModuleId="@module.IdlearningModule" asp-route-courseId="@courseId" class="btn btn-info">Aktivnosti</a>
+                        <a class="btn btn-info" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningModulesConcepts" asp-action="Index" asp-route-moduleId="@module.IdlearningModule" asp-route-courseId="@courseId">
+                            Koncepti
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination -->
+@await Html.PartialAsync("_Pagination", paginationModel)

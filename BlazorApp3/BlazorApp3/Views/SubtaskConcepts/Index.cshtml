@@ -1,0 +1,67 @@
+﻿@model IEnumerable<SubtaskConcept>
+
+@{
+    ViewData["Title"] = "Koncepti podzadatka";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Koncepti podzadatka</h1>
+<hr />
+<p>
+    <a asp-action="Index" asp-controller="Subtasks"
+       asp-route-taskId="@ViewBag.TaskId"
+       asp-route-subtaskId="@ViewBag.SubtaskId"
+       asp-route-stemTestingActivityId="@ViewBag.STEMTestingActivityId"
+       asp-route-activityId="@ViewBag.ActivityId"
+       asp-route-courseId="@ViewBag.CourseId"
+       asp-route-learningModuleId="@ViewBag.LearningModuleId"
+       asp-route-sourceController="@ViewBag.SourceController"
+       class="btn btn-secondary">Natrag</a>
+
+    <a asp-action="Create" asp-controller="SubtaskConcepts"
+       asp-route-subtaskId="@ViewBag.SubtaskId"
+       asp-route-taskId="@ViewBag.TaskId"
+       asp-route-stemTestingActivityId="@ViewBag.STEMTestingActivityId"
+       asp-route-activityId="@ViewBag.ActivityId"
+       asp-route-courseId="@ViewBag.CourseId"
+       asp-route-learningModuleId="@ViewBag.LearningModuleId"
+       asp-route-sourceController="@ViewBag.SourceController"
+       class="btn btn-primary">Pridruži koncept</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Koncept</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var concept in Model)
+        {
+            <tr>
+                <td>@concept.LearningModuleConcept.ConceptName</td>
+                <td>
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" name="subtaskConceptId" value="@concept.IDSubtaskConcept" />
+                        <input type="hidden" name="subtaskId" value="@ViewBag.SubtaskId" />
+                        <input type="hidden" name="taskId" value="@ViewBag.TaskId" />
+                        <input type="hidden" name="stemTestingActivityId" value="@ViewBag.STEMTestingActivityId" />
+                        <input type="hidden" name="activityId" value="@ViewBag.ActivityId" />
+                        <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
+                        <input type="hidden" name="learningModuleId" value="@ViewBag.LearningModuleId" />
+                        <input type="hidden" value="@ViewBag.SourceController" name="sourceController" />
+
+                        <button type="submit" class="btn btn-danger">Ukloni</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

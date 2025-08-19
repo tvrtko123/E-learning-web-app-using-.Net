@@ -1,0 +1,205 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+/*    min-width: 100vw;*/
+}
+
+main {
+    width: 100%;
+/*    min-width: 100vw;*/
+    padding: 10px;
+}
+
+.pagination-container {
+    position: fixed;
+    height: 53px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    z-index: 10;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.pagination {
+    padding: 5px;
+}
+
+/*.select2-container {
+    width: 100% !important;*/ /* Ensures it follows Bootstrap form sizing */
+/*}
+
+    .select2-container .select2-selection--multiple {
+        min-height: 38px;*/ /* Matches Bootstrap input height */
+    /*}*/
+
+#taskOuter {
+    border: 2px solid gainsboro;
+    background-color: whitesmoke;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.content-wrapper {
+    padding-bottom: 60px;
+}
+
+thead {
+    padding: 10px 20px;
+    text-align: center;
+}
+
+h2 {
+    overflow-wrap: break-word;
+}
+
+footer {
+    background-color: #f4f4f4;
+    color: #333;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+.table, .table-striped {
+    table-layout: auto;
+    width: auto;
+    margin-bottom: 60px;
+}
+
+.table th,
+.table td {
+    padding: 4px 6px; /* Add padding for better readability */
+    text-align: center; /* Align text to the left */
+/*        border: 1px solid #dee2e6;*/
+}
+
+.table .btnCol {
+    text-align: right;
+    vertical-align: middle;
+    white-space: nowrap; /* Prevent wrapping of text */
+}
+
+.table th {
+    background-color: #f8f9fa; /* Optional: Add a light background for headers */
+    font-weight: bold;
+}
+
+.form-group {
+    margin-top: 5px;
+}
+
+.pagination .page-link {
+    min-width: 45px; /* Ensures number buttons are consistent */
+    padding: 0.5rem 0.75rem; /* Default padding for larger buttons */
+    text-align: center;
+    display: inline-block;
+}
+
+.pagination .page-item.disabled .page-link {
+    pointer-events: none;
+    color: #6c757d;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+input[type=button] {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    padding: 10px 10px;
+    cursor: pointer;
+}
+
+input[type=submit] {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    padding: 10px 10px;
+    cursor: pointer;
+}
+
+.btnCol {
+    gap: 5px;
+}
+
+.btnRow {
+    display: flex; /* Ensure buttons stay in a row */
+    justify-content: center; /* Center buttons horizontally */
+    margin-bottom: 5px; /* Adjust spacing between button rows */
+    gap: 5px;
+}
+
+.crudBtn {
+    margin: 1px 3px;
+}
+
+/*.btn {
+    color: white;
+}
+*/
+
+.hide-on-mobile {
+    display: none;
+}
+
+.select2-container--default .select2-selection--multiple,
+.select2-container--default .select2-selection--single {
+    width: 100%; /* Make the Select2 container take full width of its parent */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+@media (min-width: 768px) {
+    main {
+        padding: 20px;
+    }
+
+    .hide-on-mobile {
+        display: table-cell;
+    }
+
+    .table th,
+    .table td {
+        padding: 8px 12px;
+    }
+
+    .btnCol {
+        /* On desktop, we want all buttons in one line, so remove vertical padding */
+        padding-bottom: 0;
+        gap: 5px; /* Space between all buttons */
+        align-items: center; /* Vertically align buttons in the middle */
+        vertical-align: central;
+    }
+
+    .btnRow {
+        /* On desktop, we don't need the individual .btnRow divs to be flex containers */
+        /* They will now just contain the buttons directly */
+        display: contents; /* Makes the children of .btnRow become direct children of .btnCol */
+        margin-bottom: 0; /* Remove space between rows */
+    }
+}
+
+@media (max-width: 768px) {
+    table {
+        width: 100% !important;
+    }
+    ul.pagination li.page-extra {
+        display: none;
+    }
+}

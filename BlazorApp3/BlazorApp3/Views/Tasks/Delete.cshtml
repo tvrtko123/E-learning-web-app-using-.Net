@@ -1,0 +1,38 @@
+﻿@model BlazorApp3.ViewModels.TaskDeleteViewModel
+
+<h1>Izbriši zadatak</h1>
+<hr />
+<div class="alert alert-danger">
+    <p>Jeste li sigurni da želite izbrisati zadatak?</p>
+</div>
+
+<div>
+    <strong>Naziv:</strong> @Model.TaskName <br />
+    <strong>Tekst:</strong> @Model.TaskText <br />
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <div>
+            <strong>Slika:</strong>
+            <p>
+                <img src="~/images/@Model.ImagePath" alt="Task Image" style="max-width: 200px;" />
+            </p>
+        </div>
+    }
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="IDTATask" />
+    <input type="hidden" asp-for="STEMTestingActivityId" />
+    <input type="hidden" asp-for="ActivityId" />
+    <input type="hidden" asp-for="CourseId" />
+    <input type="hidden" asp-for="LearningModuleId" />
+    <input type="hidden" asp-for="SourceController" />
+    <br />
+    <a asp-action="Index" asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+       asp-route-activityId="@Model.ActivityId"
+       asp-route-courseId="@Model.CourseId"
+       asp-route-learningModuleId="@Model.LearningModuleId"
+       asp-route-sourceController="@Model.SourceController"
+       class="btn btn-secondary">Otkaži</a>
+    <button type="submit" class="btn btn-danger">Izbriši</button>  
+</form>

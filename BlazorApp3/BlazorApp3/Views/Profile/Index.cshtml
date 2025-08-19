@@ -1,0 +1,32 @@
+﻿@model BlazorApp3.ViewModels.StudentDetailsViewModel
+
+@{
+    ViewData["Title"] = "Profil";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<h1>Moj profil</h1>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Ime</dt>
+        <dd class="col-sm-10">@Model.Ime</dd>
+
+        <dt class="col-sm-2">Prezime</dt>
+        <dd class="col-sm-10">@Model.Prezime</dd>
+
+        <dt class="col-sm-2">ID</dt>
+        <dd class="col-sm-10">@Model.Iduser</dd>
+
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.Email</dd>
+    </dl>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.Iduser" class="btn btn-primary">Uredi profil</a>
+    </div>
+</div>

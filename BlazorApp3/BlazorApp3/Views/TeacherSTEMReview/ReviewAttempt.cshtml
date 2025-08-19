@@ -1,0 +1,83 @@
+﻿@model BlazorApp3.Models.StudentSTEMAttempt
+
+@{
+    ViewData["Title"] = "Review Attempt";
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Pregled pokušaja @Model.AttemptNumber studenta @Model.StudentID</h1>
+<hr />
+<form asp-action="SubmitTeacherReview" method="post">
+    <input type="hidden" name="AttemptID" value="@Model.IDAttempt" />
+    <input type="hidden" name="ActivityId" value="@activityId" />
+    <input type="hidden" name="CourseId" value="@courseId" />
+    <input type="hidden" name="LearningModuleId" value="@learningModuleId" />
+    <input type="hidden" name="SourceController" value="@sourceController" />
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Podzadatak</th>
+                <th>Odgovor</th>
+                <th>Rješenje</th>
+                <th>Bodovi</th>
+                <th>Promjeni točnost</th>
+                <th>Promjeni bodove</th>
+                <th>Komentar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.StudentAnswers.Count; i++)
+            {
+                var answer = Model.StudentAnswers[i];
+                <tr>
+                    <td>@answer.Subtask?.Task?.TaskText</td>
+                    <td>@answer.AnswerText</td>
+                    <td>@(answer.IsCorrect == true ? "✔️" : "❌")</td>
+                    <td>@answer.PointsEarned</td>
+                    <td>
+                        <select name="Answers[@i].TeacherMarkCorrect" class="form-control">
+                            <option value="">Nema izmjena</option>
+                            <option value="true" selected="@(answer.TeacherMarkCorrect == true ? "selected" : null)">✔️</option>
+                            <option value="false" selected="@(answer.TeacherMarkCorrect == false ? "selected" : null)">❌</option>
+                        </select>
+                        <input type="hidden" name="Answers[@i].ID" value="@answer.ID" />
+                    </td>
+                    <td>
+                        <input type="number" step="0.01" name="Answers[@i].TeacherPointsOverride"
+                               value="@answer.TeacherPointsOverride" class="form-control" />
+                    </td>
+                    <td>
+                        <input type="text" name="Answers[@i].TeacherComment" class="form-control"
+                               value="@answer.TeacherComment" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="mb-3">
+        <label for="TeacherScoreOverride">Promjeni sveukupne bodove</label>
+        <input type="number" step="0.01" name="TeacherScoreOverride"
+               value="@Model.TeacherScoreOverride" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label for="TeacherComment">Sveukupni komentar</label>
+        <textarea name="TeacherComment" class="form-control">@Model.TeacherComment</textarea>
+    </div>
+    <a asp-action="Attempts"
+       asp-route-stemTestingActivityId="@Model.STEMTestingActivityID"
+       asp-route-studentId="@Model.StudentID"
+       asp-route-activityId="@activityId"
+       asp-route-courseId="@courseId"
+       asp-route-learningModuleId="@learningModuleId"
+       asp-route-sourceController="@sourceController"
+       class="btn btn-secondary ml-2">
+        Natrag
+    </a>
+    <button type="submit" class="btn btn-primary">Spremi</button>
+</form>

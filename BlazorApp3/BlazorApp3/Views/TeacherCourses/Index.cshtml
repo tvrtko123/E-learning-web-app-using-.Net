@@ -1,0 +1,105 @@
+﻿@model IEnumerable<BlazorApp3.Models.Course>
+
+@{
+    ViewData["Title"] = "Index";
+    var paginationModel = new
+    {
+        Page = ViewBag.Page ?? 1,
+        TotalPages = ViewBag.TotalPages ?? 1,
+        SearchString = ViewBag.SearchString ?? "",
+        SourceController = ViewBag.SourceController ?? "",
+        SortOrder = ViewBag.CurrentSortOrder ?? "name_asc",
+        BaseUrl = Url.Action("Index")
+    };
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h2>Moji kolegiji</h2>
+
+<hr />
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Dodaj kolegij</a>
+</p>
+
+@await Html.PartialAsync("_SearchBar")
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index"
+                   asp-route-page="@ViewBag.Page"
+                   asp-route-searchString="@ViewBag.SearchString"
+                   asp-route-sortOrder="@(ViewBag.CurrentSortOrder == "name_asc" ? "name_desc" : "name_asc")">
+                   Kolegij
+                </a>
+                @if (ViewBag.CurrentSortOrder == "name_asc")
+                {
+                    <span>&#9660;</span> <!-- Downward triangle for ascending -->
+                }
+                else if (ViewBag.CurrentSortOrder == "name_desc")
+                {
+                    <span>&#9650;</span> <!-- Upward triangle for descending -->
+                }
+                else
+                {
+                    <span>&#8693;</span> <!-- ↡ -->
+                }
+            </th>
+            <th class="hide-on-mobile">
+                <a asp-action="Index"
+                   asp-route-page="@ViewBag.Page"
+                   asp-route-searchString="@ViewBag.SearchString"
+                   asp-route-sortOrder="@(ViewBag.CurrentSortOrder == "startdate_asc" ? "startdate_desc" : "startdate_asc")">
+                    Datum početka
+                </a>
+                @if (ViewBag.CurrentSortOrder == "startdate_asc")
+                {
+                    <span>&#9660;</span> <!-- ↓ -->
+                }
+                else if (ViewBag.CurrentSortOrder == "startdate_desc")
+                {
+                    <span>&#9650;</span> <!-- ↑ -->
+                }
+                else
+                {
+                    <span>&#8693;</span> <!-- ↡ -->
+                }
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="max-width: 240px;">
+                    @Html.DisplayFor(modelItem => item.CourseName)
+                </td>
+                <td class="hide-on-mobile">
+                    @Html.DisplayFor(modelItem => item.BeginDate)
+                </td>
+                <td class="btnCol">
+                    <div class="btnRow">
+                        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.Idcourse">Uredi</a>
+                        <a class="btn btn-primary" asp-action="Details" asp-route-id="@item.Idcourse">Detalji</a>
+                        <a class="btn btn-primary" asp-action="Delete" asp-route-id="@item.Idcourse">Izbriši</a>
+                    </div>
+                    <div class="btnRow">
+                        <a asp-controller="StudentCourses" asp-route-sourceController="TeacherCourses" class="btn btn-info" asp-action="EnrolledStudents" asp-route-id="@item.Idcourse">Studenti</a>
+                        <a asp-controller="LearningModules" asp-route-sourceController="TeacherCourses" class="btn btn-info" asp-action="ViewModules" asp-route-id="@item.Idcourse">Moduli učenja</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("_Pagination", paginationModel)

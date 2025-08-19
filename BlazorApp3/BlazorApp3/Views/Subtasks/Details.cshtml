@@ -1,0 +1,60 @@
+﻿@model BlazorApp3.Models.Subtask
+
+@{
+    ViewData["Title"] = "Detalji podzadatka";
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var stemTestingActivityId = ViewBag.STEMTestingActivityId;
+    var taskId = ViewBag.TaskId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Detalji podzadatka</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-2">Rang</dt>
+    <dd class="col-sm-10">@Model.SubtaskRank</dd>
+
+    <dt class="col-sm-2">Tekst podzadatka</dt>
+    <dd class="col-sm-10">@Model.SubtaskText</dd>
+
+    <dt class="col-sm-2">Točno rješenje</dt>
+    <dd class="col-sm-10">@Model.CorrectSolution</dd>
+
+    <dt class="col-sm-2">Dopušteno odstupanje (%)</dt>
+    <dd class="col-sm-10">@Model.DeviationInterval</dd>
+
+    <dt class="col-sm-2">Broj bodova</dt>
+    <dd class="col-sm-10">@Model.Points</dd>
+
+    <dt class="col-sm-2">Konačno rješenje</dt>
+    <dd class="col-sm-10">
+        @(Model.FinalSolution ? "Da" : "Ne")
+    </dd>
+
+    <dt class="col-sm-2">Mjerna jedinica</dt>
+    <dd class="col-sm-10">@Model.Unit</dd>
+</dl>
+
+<div class="mt-3">
+    <a class="btn btn-secondary" href="@Url.Action("Index", "Subtasks", new {
+        taskId,
+        stemTestingActivityId,
+        activityId,
+        courseId,
+        learningModuleId,
+        sourceController
+    })">Natrag</a>
+
+    <a class="btn btn-primary" href="@Url.Action("Edit", "Subtasks", new {
+        id = Model.IDSubtask,
+        taskId,
+        stemTestingActivityId,
+        activityId,
+        courseId,
+        learningModuleId,
+        sourceController
+    })">Uredi</a>
+</div>

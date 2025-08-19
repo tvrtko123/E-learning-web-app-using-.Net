@@ -1,0 +1,36 @@
+﻿@model List<BlazorApp3.ViewModels.StudentCourseScoreViewModel>
+
+@{
+    ViewData["Title"] = "Ocjene";
+}
+
+<h2 class="mb-4">Kolegiji koje pohađam</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped" align="left">
+        <thead class="table-light">
+            <tr>
+                <th>Course Name</th>
+                <th>Total Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="StudentScore" asp-action="CourseDetails" asp-route-courseId="@item.CourseId">
+                            @item.CourseName
+                        </a>
+                    </td>
+                    <td>@item.TotalScore</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>You are not enrolled in any courses or have no scores yet.</p>
+}

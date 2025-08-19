@@ -1,0 +1,122 @@
+﻿@using System.Globalization
+@model ViewResultsViewModel
+
+@{
+    ViewData["Title"] = "Pregled rezultata";
+    var attempt = Model.Attempt;
+    var courseId = Model.CourseId;
+    var learningModuleId = Model.LearningModuleId;
+    var activityId = Model.ActivityId;
+}
+
+<h2>Pregled testa</h2>
+<hr />
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (attempt != null)
+{
+    <p><strong>Pokušaj #</strong> @attempt.AttemptNumber</p>
+    <p><strong>Rezultat:</strong> @(attempt.TeacherScoreOverride ?? attempt.Score)</p>
+    @if (!string.IsNullOrEmpty(attempt.TeacherComment))
+    {
+        <p><strong>Komentar nastavnika:</strong> @attempt.TeacherComment</p>
+    }
+    <p><strong>Datum:</strong> @attempt.AttemptDate.ToString("dd.MM.yyyy. HH:mm")</p>
+
+    @if (attempt.StudentAnswers != null && attempt.StudentAnswers.Any())
+    {
+        var groupedByTask = attempt.StudentAnswers
+            .Where(sa => sa.Subtask != null && sa.Subtask.Task != null)
+            .GroupBy(sa => sa.Subtask.Task);
+
+        foreach (var taskGroup in groupedByTask)
+        {
+            var task = taskGroup.Key;
+
+            <div class="row">
+                <div class="col-md-8" id="taskOuter">
+                    <h4>@task.TaskName</h4>
+                    <p class="text-center">@task.TaskText</p>
+
+                    @if (!string.IsNullOrEmpty(task.FigureName))
+                    {
+                        <div class="task-image mb-5">
+                            <img src="~/images/@task.FigureName" alt="Task image" style="max-width: 100%; height: auto; display: block; margin: auto;" />
+                        </div>
+                    }
+
+                    @foreach (var answer in taskGroup.OrderBy(sa => sa.Subtask.SubtaskRank))
+                    {
+                        var subtask = answer.Subtask;
+
+                        // Determine display state
+                        var isCorrect = answer.TeacherMarkCorrect ?? answer.IsCorrect;
+                        var points = answer.TeacherPointsOverride ?? answer.PointsEarned;
+
+                        <div class="d-flex align-items-center mt-3" style="gap: 8px;">
+                            <label style="min-width: 50px;">@subtask.SubtaskText</label>
+
+                            <input type="number" step="0.01"
+                                   class="form-control"
+                                   style="max-width: 400px; background-color: @(isCorrect == true ? "#e6ffe6" : (isCorrect == false ? "#ffe6e6" : "#f9f9f9"));"
+                                   value="@answer.AnswerText"
+                                   readonly />
+
+                            <span>@subtask.Unit</span>
+
+                            @if (isCorrect == true)
+                            {
+                                <span class="text-success ms-2">✔️</span>
+                            }
+                            else if (isCorrect == false)
+                            {
+                                <span class="text-danger ms-2">❌</span>
+                            }
+
+                            @if (points.HasValue)
+                            {
+                                <span class="ms-3">
+                                    <strong>Bodovi:</strong> @points.Value.ToString("0.##")
+                                    @(answer.TeacherPointsOverride.HasValue ? "(Nastavnik)" : "")
+                                </span>
+                            }
+
+                            @if (!string.IsNullOrEmpty(answer.TeacherComment))
+                            {
+                                <span class="ms-3 text-muted"><em>Komentar nastavnika: "@answer.TeacherComment"</em></span>
+                            }
+                        </div>
+                        @if (isCorrect == false)
+                        {
+                            <div class="text-danger ms-5 ps-3">
+                                Točan odgovor: @subtask.CorrectSolution
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No answers found for this attempt.</p>
+    }
+}
+else
+{
+    <p>No attempt found for this activity.</p>
+}
+
+<p>
+    <a class="btn btn-secondary mt-3"
+       asp-controller="StudentSTEMTestingActivity"
+       asp-action="Index"
+       asp-route-activityId="@activityId"
+       asp-route-courseId="@courseId"
+       asp-route-learningModuleId="@learningModuleId">
+        Natrag
+    </a>
+</p>

@@ -1,0 +1,100 @@
+﻿@model BlazorApp3.ViewModels.SubtaskIndexViewModel
+
+@{
+    ViewData["Title"] = "Podzadatci";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Podzadatci za zadatak @Model.TaskName</h1>
+<hr />
+<p>
+    <a asp-action="Index" asp-controller="Tasks"
+       asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+       asp-route-activityId="@Model.ActivityId"
+       asp-route-courseId="@Model.CourseId"
+       asp-route-learningModuleId="@Model.LearningModuleId"
+       asp-route-sourceController="@ViewBag.SourceController"
+       class="btn btn-secondary">Natrag</a>
+
+    <a asp-action="Create" asp-route-taskId="@Model.TaskId"
+       asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+       asp-route-activityId="@Model.ActivityId"
+       asp-route-courseId="@Model.CourseId"
+       asp-route-learningModuleId="@Model.LearningModuleId"
+       asp-route-sourceController="@ViewBag.SourceController"
+       class="btn btn-primary">Dodaj podzadatak</a>
+</p>
+
+<p><strong>Tekst zadatka:</strong> @Model.TaskText</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Rang</th>
+            <th class="hide-on-mobile">Tekst</th>
+            <th class="hide-on-mobile">Točno rješenje</th>
+            <th class="hide-on-mobile">Dopušteno odstupanje (%)</th>
+            <th class="hide-on-mobile">Bodovi</th>
+            <th class="hide-on-mobile">Konačno rješenje</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var subtask in Model.Subtasks)
+        {
+            <tr>
+                <td>@subtask.SubtaskRank</td>
+                <td class="hide-on-mobile">@subtask.SubtaskText</td>
+                <td class="hide-on-mobile">@subtask.CorrectSolution.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)</td>
+                <td class="hide-on-mobile">@subtask.DeviationInterval.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)</td>
+                <td class="hide-on-mobile">@subtask.Points.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)</td>
+                <td class="hide-on-mobile">@(subtask.FinalSolution ? "Da" : "Ne")</td>
+                <td class="btnCol">
+                    <div class="btnRow">
+                        <a asp-action="Edit" asp-route-id="@subtask.IDSubtask"
+                           asp-route-taskId="@Model.TaskId"
+                           asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+                           asp-route-activityId="@Model.ActivityId"
+                           asp-route-courseId="@Model.CourseId"
+                           asp-route-learningModuleId="@Model.LearningModuleId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-primary">Uredi</a>
+                        <a asp-action="Details" asp-route-id="@subtask.IDSubtask"
+                           asp-route-taskId="@Model.TaskId"
+                           asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+                           asp-route-activityId="@Model.ActivityId"
+                           asp-route-courseId="@Model.CourseId"
+                           asp-route-learningModuleId="@Model.LearningModuleId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-primary">Detalji</a>
+                    </div>
+                    <div class="btnRow">
+                        <a asp-action="Delete" asp-route-id="@subtask.IDSubtask"
+                           asp-route-taskId="@Model.TaskId"
+                           asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+                           asp-route-activityId="@Model.ActivityId"
+                           asp-route-courseId="@Model.CourseId"
+                           asp-route-learningModuleId="@Model.LearningModuleId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-danger">Izbriši</a>
+                        <a asp-action="Index" asp-controller="SubtaskConcepts"
+                           asp-route-subtaskId="@subtask.IDSubtask"
+                           asp-route-taskId="@Model.TaskId"
+                           asp-route-activityId="@Model.ActivityId"
+                           asp-route-courseId="@Model.CourseId"
+                           asp-route-stemTestingActivityId="@Model.STEMTestingActivityId"
+                           asp-route-learningModuleId="@Model.LearningModuleId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-info">Koncepti</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

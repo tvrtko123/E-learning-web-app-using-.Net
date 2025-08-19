@@ -1,0 +1,55 @@
+﻿@model BlazorApp3.Models.Tasks
+
+@{
+    ViewData["Title"] = "Detalji zadatka";
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var stemTestingActivityId = ViewBag.STEMTestingActivityId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h2>Detalji zadatka</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-2">Naziv zadatka</dt>
+    <dd class="col-sm-10">@Model.TaskName</dd>
+
+    <dt class="col-sm-2">Tekst zadatka</dt>
+    <dd class="col-sm-10">@Model.TaskText</dd>
+
+    <dt class="col-sm-2">Aktivan</dt>
+    <dd class="col-sm-10">@Model.ActiveTask</dd>
+
+    <dt class="col-sm-2">Slika</dt>
+    <dd class="col-sm-10">
+        @if (!string.IsNullOrEmpty(Model.FigureName))
+        {
+            <img src="~/images/@Model.FigureName" alt="Slika zadatka" class="img-fluid" style="max-width: 400px;" />
+        }
+        else
+        {
+            <span>Nema slike</span>
+        }
+    </dd>
+</dl>
+
+<div class="mt-3">
+    <a class="btn btn-secondary" href="@Url.Action("Index", "Tasks", new {
+        stemTestingActivityId,
+        activityId,
+        courseId,
+        learningModuleId,
+        sourceController
+    })">Natrag</a>
+
+    <a class="btn btn-primary" href="@Url.Action("Edit", "Tasks", new {
+        id = Model.IDTask,
+        stemTestingActivityId,
+        activityId,
+        courseId,
+        learningModuleId,
+        sourceController
+    })">Uredi</a>
+</div>

@@ -1,0 +1,38 @@
+﻿@model BlazorApp3.Models.Student
+
+@{
+    ViewData["Title"] = "Ukloni studenta";
+    int courseId = (int)ViewData["CourseId"];
+    var sourceController = ViewBag.SourceController;
+}
+
+<h2>
+    Jeste li sigurni da želite ukloniti navedenog studenta iz kolegija.
+</h2>
+<hr />
+<!-- Container for table and buttons -->
+    <table class="table" style="margin-left: 0;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ime</th>
+                <th>Prezime</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.Idstudent</td>
+                <td>@Model.Ime</td>
+                <td>@Model.Prezime</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form asp-action="UnenrollStudent" method="post" style="display: inline-block;">
+        <input type="hidden" name="courseId" value="@courseId" />
+        <input type="hidden" name="studentId" value="@Model.Idstudent" />
+        <input type="hidden" value="@sourceController" name="sourceController" />
+
+        <button type="submit" class="btn btn-danger">Potvrdi</button>
+    </form>
+    <a asp-action="EnrolledStudents" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@courseId" class="btn btn-secondary">Otkaži</a>

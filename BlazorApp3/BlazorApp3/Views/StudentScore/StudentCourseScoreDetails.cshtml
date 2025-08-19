@@ -1,0 +1,50 @@
+﻿@model BlazorApp3.ViewModels.StudentCourseScoreDetailsViewModel
+
+@{
+    ViewData["Title"] = $"Score Details for {Model.CourseName}";
+}
+
+<h2>Score Details for Course: @Model.CourseName</h2>
+
+<div>
+    <h4>Student ID: @Model.StudentId</h4>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Testing Activity</th>
+            <th class="text-end">Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.ActivityScores.Any())
+        {
+            foreach (var activityScore in Model.ActivityScores)
+            {
+                <tr>
+                    <td>@activityScore.ActivityName</td>
+                    <td class="text-end">@activityScore.Score.ToString("F2")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="2" class="text-center">No testing activities found for this course.</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="fw-bold">
+            <td>Total Score</td>
+            <td class="text-end">@Model.TotalScore.ToString("F2")</td>
+        </tr>
+    </tfoot>
+</table>
+
+<div>
+    <a asp-controller="StudentCourses" asp-action="EnrolledStudents" asp-route-id="@Model.CourseId" class="btn btn-secondary">
+        Back to Students List
+    </a>
+</div>

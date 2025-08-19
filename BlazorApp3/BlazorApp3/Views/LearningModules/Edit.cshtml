@@ -1,0 +1,42 @@
+﻿@model BlazorApp3.ViewModels.LearningModuleEditViewModel
+
+@{
+    ViewData["Title"] = "Uredi modul učenja";
+    int courseId = Model.CourseId;
+    string sourceController = Model.SourceController;
+}
+
+<h2>Uredi modul učenja</h2>
+<hr />
+
+<form asp-controller="LearningModules" asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdlearningModule" />
+    <input type="hidden" asp-for="CourseId" />
+    <input type="hidden" asp-for="SourceController" />
+
+    <div class="form-group">
+        <label asp-for="Name">Naziv</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description">Opis</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Rank">Rang</label>
+        <input asp-for="Rank" type="number" class="form-control" />
+        <span asp-validation-for="Rank" class="text-danger"></span>
+    </div>
+
+    <div class="form-group form-check">
+        <input asp-for="ActiveLink" class="form-check-input" />
+        <label asp-for="ActiveLink" class="form-check-label">Aktivan</label>
+    </div>
+    <br />
+    <a asp-controller="LearningModules" asp-route-sourceController="@ViewBag.SourceController" asp-action="ViewModules" asp-route-id="@courseId" asp-route-sourceController="@sourceController" class="btn btn-secondary">Otkaži</a>
+    <button type="submit" class="btn btn-primary">Spremi</button>
+</form>

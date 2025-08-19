@@ -1,0 +1,61 @@
+﻿@model BlazorApp3.ViewModels.STEMTestingActivityViewModel
+
+@{
+    ViewData["Title"] = "Uredi STEM provjeru";
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Uredi STEM aktivnost</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="IDSTEMTestingActivity" />
+            <input type="hidden" name="activityId" value="@activityId" />
+            <input type="hidden" name="courseId" value="@courseId" />
+            <input type="hidden" name="learningModuleId" value="@learningModuleId" />
+            <input type="hidden" value="@sourceController" name="sourceController" />
+
+            <div class="form-group">
+                <label asp-for="NumberOfTasks">Broj zadataka</label>
+                <input asp-for="NumberOfTasks" class="form-control" />
+                <span asp-validation-for="NumberOfTasks" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AttemptDuration">Vremensko ograničenje (min)</label>
+                <input asp-for="AttemptDuration" class="form-control" />
+                <span asp-validation-for="AttemptDuration" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="NumberOfAttempts">Broj pokušaja</label>
+                <input asp-for="NumberOfAttempts" class="form-control" />
+                <span asp-validation-for="NumberOfAttempts" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Lozinka</label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description">Opis</label>
+                <textarea asp-for="Description" class="form-control" style="min-height: 400px;"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AllowViewResults" class="control-label">Pregled rezultata</label>
+                <input asp-for="AllowViewResults" class="form-check-input" />
+            </div>
+            <br />
+            <a class="btn btn-secondary" href="@Url.Action("Index", "STEMTestingActivity", new { activityId, courseId, learningModuleId, sourceController })">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Spremi</button>
+        </form>
+    </div>
+</div>

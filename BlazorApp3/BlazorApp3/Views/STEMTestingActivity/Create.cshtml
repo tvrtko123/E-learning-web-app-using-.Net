@@ -1,0 +1,57 @@
+﻿@model BlazorApp3.ViewModels.STEMTestingActivityViewModel
+
+@{
+    ViewData["Title"] = "Kreiraj STEM provjeru";
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Kreiraj STEM test</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+
+            <input type="hidden" class="form-control" id="ActivityID" name="ActivityID" value="@Model.ActivityID" readonly />
+
+            <div class="form-group">
+                <label for="NumberOfTasks">broj zadataka</label>
+                <input type="number" class="form-control" id="NumberOfTasks" name="NumberOfTasks" value="@Model.NumberOfTasks" />
+            </div>
+
+            <div class="form-group">
+                <label for="AttemptDuration">Vremensko ograničenje</label>
+                <input type="number" class="form-control" id="AttemptDuration" name="AttemptDuration" value="@Model.AttemptDuration" />
+            </div>
+
+            <div class="form-group">
+                <label for="NumberOfAttempts">Broj pokušaja</label>
+                <input type="number" class="form-control" id="NumberOfAttempts" name="NumberOfAttempts" value="@Model.NumberOfAttempts" />
+            </div>
+
+            <div class="form-group">
+                <label for="Password">Lozinka</label>
+                <input type="text" class="form-control" id="Password" name="Password" value="@Model.Password" />
+            </div>
+
+            <div class="form-group">
+                <label for="Description">Opis</label>
+                <textarea class="form-control" id="Description" name="Description" style="min-height: 400px;">@Model.Description</textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AllowViewResults" class="control-label">Pregled rezultata</label>
+                <input asp-for="AllowViewResults" class="form-check-input" />
+            </div>
+
+            <input type="hidden" name="courseId" value="@courseId" />
+            <input type="hidden" name="learningModuleId" value="@learningModuleId" />
+            <input type="hidden" value="@sourceController" name="sourceController" />
+            <br />
+            <a class="btn btn-secondary" href="@Url.Action("Index", "STEMTestingActivity", new { activityId, courseId, learningModuleId, sourceController })">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Spremi</button>
+        </form>
+    </div>
+</div>

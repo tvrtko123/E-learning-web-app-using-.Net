@@ -1,0 +1,39 @@
+﻿@model BlazorApp3.Models.Course
+
+@{
+    ViewData["Title"] = "Detalji kolegija";
+}
+
+<h1>Detalji kolegija</h1>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Naziv</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.CourseName)</dd>
+
+        <dt class="col-sm-2">Nastavnici</dt>
+        <dd class="col-sm-10">
+            @if (Model.TeachersCourses != null && Model.TeachersCourses.Any())
+            {
+                <ul>
+                    @foreach (var tc in Model.TeachersCourses)
+                    {
+                        <li>@tc.Teacher.Ime @tc.Teacher.Prezime</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span>—</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">Opis</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.Description)</dd>
+
+        <dt class="col-sm-2">Datum početka</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.BeginDate)</dd>
+    </dl>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Natrag</a>

@@ -1,0 +1,56 @@
+﻿@model IEnumerable<BlazorApp3.Models.LearningModuleConcept>
+
+@{
+    ViewBag.Title = "Koncepti";
+    int moduleId = ViewBag.ModuleId ?? 0;
+    int courseId = ViewBag.CourseId ?? 0;
+    var sourceController = ViewBag.SourceController;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Koncepti pridruženi modulu učenja</h1>
+<hr />
+<p>
+    <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningModules" asp-action="ViewModules" asp-route-id="@courseId">Natrag na module</a>
+    <a asp-action="Create" asp-route-sourceController="@ViewBag.SourceController" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId" class="btn btn-primary">Kreiraj novi koncept</a>
+</p>
+
+<table class="table" align="left">
+    <thead>
+        <tr>
+            <th>Koncept</th>
+            <th class="hide-on-mobile">Datoteka</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var concept in Model)
+        {
+            <tr>
+                <td>@concept.ConceptName</td>
+                <td class="hide-on-mobile">
+                    @if (!string.IsNullOrEmpty(concept.FileName))
+                    {
+                        <a href="~/uploads/@concept.FileName" download="@concept.FileName">@concept.FileName</a>
+                    }
+                    else
+                    {
+                        <span>Nema datoteke</span>
+                    }
+                </td>
+                <td class="btnCol">
+                    <div class="btnRow">
+                    <a asp-action="Edit" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@concept.IdlearningModuleConcepts" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId" class="btn btn-primary">Uredi</a>
+                    <a asp-action="Delete" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@concept.IdlearningModuleConcepts" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId" class="btn btn-danger">Izbriši</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

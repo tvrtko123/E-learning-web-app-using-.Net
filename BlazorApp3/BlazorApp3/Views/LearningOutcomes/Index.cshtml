@@ -1,0 +1,68 @@
+﻿@model IEnumerable<BlazorApp3.Models.LMLearningOutcome>
+
+@{
+    ViewData["Title"] = "Ishodi učenja";
+    var courseId = ViewBag.CourseId;
+    var moduleId = ViewBag.ModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Ishodi učenja za modul @ViewData["ModuleName"]</h1>
+<hr />
+<p>
+    <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningModules" asp-action="ViewModules" asp-route-id="@courseId">Natrag</a>
+    <a class="btn btn-primary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningOutcomes" asp-action="Create" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId">Dodaj ishod učenja</a>
+</p>
+
+<table class="table" align="left">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Rang</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var outcome in Model)
+        {
+            <tr>
+                <td>@outcome.LearningOutcome</td>
+                <td>@outcome.RankLO</td>
+                <td class="btnCol">
+                    <div class="btnRow">
+                        <a asp-action="Edit"
+                           asp-route-id="@outcome.IdlmLearningOutcomes"
+                           asp-route-moduleId="@ViewBag.ModuleId"
+                           asp-route-courseId="@ViewBag.CourseId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-primary">Uredi</a>
+                        <a asp-action="Delete"
+                           asp-route-id="@outcome.IdlmLearningOutcomes"
+                           asp-route-moduleId="@ViewBag.ModuleId"
+                           asp-route-courseId="@ViewBag.CourseId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-primary">Izbriši</a>
+                    </div>
+                    <div class="btnRow">
+                        <a asp-action="Index"
+                           asp-controller="LearningOutcomeConcepts"
+                           asp-route-learningOutcomeId="@outcome.IdlmLearningOutcomes"
+                           asp-route-moduleId="@ViewBag.ModuleId"
+                           asp-route-courseId="@ViewBag.CourseId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-info">
+                            Koncepti
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

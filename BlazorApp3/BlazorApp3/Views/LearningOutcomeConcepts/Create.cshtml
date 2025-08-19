@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Pridruži koncept";
+    var learningOutcomeId = ViewBag.LearningOutcomeId;
+    var moduleId = ViewBag.ModuleId;
+    var courseId = ViewBag.CourseId;
+    var sourceController = ViewBag.SourceController;
+    var conceptError = ViewData.ModelState["selectedConceptId"]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var ponderError = ViewData.ModelState["ponderLo"]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+
+<h2>Pridružite koncept</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" id="conceptForm">
+            <input type="hidden" name="learningOutcomeId" value="@ViewBag.LearningOutcomeId" />
+            <input type="hidden" name="moduleId" value="@ViewBag.ModuleId" />
+            <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
+            <input type="hidden" value="@ViewBag.SourceController" name="sourceController" />
+
+            <div class="form-group">
+                <label for="selectedConceptId">Pridružite koncept</label>
+                <select id="selectedConceptId" name="selectedConceptId" class="form-control">
+                    <option value="">--Odaberi koncept--</option>
+                    @foreach (var concept in ViewBag.AvailableConcepts)
+                    {
+                        <option value="@concept.IdlearningModuleConcepts">@concept.ConceptName</option>
+                    }
+                </select>
+                <span id="concept-error" class="text-danger @(string.IsNullOrEmpty(conceptError) ? "d-none" : "")">
+                    @(!string.IsNullOrEmpty(conceptError) ? conceptError : "Morate odabrati koncept.")
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="ponderLo">Ponder</label>
+                <input type="number" id="ponderLo" name="ponderLo" class="form-control" step="0.01" min="0" max="99999.99" />
+                <span id="ponder-error" class="text-danger @(string.IsNullOrEmpty(ponderError) ? "d-none" : "")">
+                    @(!string.IsNullOrEmpty(ponderError) ? ponderError : "Ponder može imati najviše 5 znamenki ukupno i najviše 2 decimalna mjesta.")
+                </span>
+            </div>
+            <br />
+            <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-action="Index" asp-route-learningOutcomeId="@learningOutcomeId" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Pridruži</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    $("#conceptForm").on("submit", function (e) {
+        let isValid = true;
+
+        // Validate concept selection
+        const selected = $("#selectedConceptId").val();
+        if (!selected || selected.length === 0) {
+            $("#concept-error").removeClass("d-none");
+            isValid = false;
+        } else {
+            $("#concept-error").addClass("d-none");
+        }
+
+        // Validate ponderLo (must match decimal(5,2) and be required)
+        const ponder = $("#ponderLo").val().trim();
+        const ponderError = $("#ponder-error");
+
+        if (ponder === "") {
+            ponderError.text("Ponder je obavezan");
+            ponderError.removeClass("d-none");
+            isValid = false;
+        } else {
+            const decimalPattern = /^(\d{1,3}(\.\d{1,2})?|\d{4,5})$/;
+
+            if (!decimalPattern.test(ponder)) {
+                ponderError.text("Ponder može imati najviše 5 znamenki ukupno i najviše 2 decimalna mjesta.");
+                ponderError.removeClass("d-none");
+                isValid = false;
+            } else {
+                const numericValue = parseFloat(ponder);
+                if (numericValue >= 100000) {
+                    ponderError.text("Ponder može imati najviše 5 znamenki ukupno i najviše 2 decimalna mjesta.");
+                    ponderError.removeClass("d-none");
+                    isValid = false;
+                } else {
+                    ponderError.addClass("d-none");
+                }
+            }
+        }
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+</script>
+
+

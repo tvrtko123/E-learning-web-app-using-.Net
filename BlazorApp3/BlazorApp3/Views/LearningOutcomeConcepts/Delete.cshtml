@@ -1,0 +1,39 @@
+﻿@model BlazorApp3.Models.ConceptsLMLearningOutcome
+
+@{
+    ViewBag.Title = "Izbriši koncept";
+    int learningOutcomeId = ViewBag.LearningOutcomeId ?? 0;
+    int moduleId = ViewBag.ModuleId ?? 0;
+    int courseId = ViewBag.CourseId ?? 0;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h2>Jeste li sigurni da želite ukloniti koncept?</h2>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            Naziv
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.LearningModuleConcept.ConceptName)
+        </dd>
+        <dt class="col-sm-2">
+            Ponder
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PonderLo)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.IdconceptsLMLearningOutcomes" />
+    <input type="hidden" name="learningOutcomeId" value="@learningOutcomeId" />
+    <input type="hidden" name="moduleId" value="@moduleId" />
+    <input type="hidden" name="courseId" value="@courseId" />
+    <input type="hidden" value="@sourceController" name="sourceController" />
+
+    <a asp-action="Index" asp-route-sourceController="@sourceController" asp-route-learningOutcomeId="@learningOutcomeId" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId" class="btn btn-secondary">Otkaži</a>
+    <button type="submit" class="btn btn-danger">Ukloni</button>
+</form>

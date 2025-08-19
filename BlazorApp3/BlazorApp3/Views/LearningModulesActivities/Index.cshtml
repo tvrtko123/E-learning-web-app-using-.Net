@@ -1,0 +1,64 @@
+﻿@model BlazorApp3.ViewModels.LearningModuleActivitiesViewModel
+
+@{
+    ViewData["Title"] = "Aktivnosti";
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Aktivnosti za @Model.LearningModuleName</h1>
+<hr />
+<p>
+    <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningModules" asp-action="ViewModules" asp-route-id="@courseId">Natrag</a>
+    <a asp-action="Create" asp-route-sourceController="@ViewBag.SourceController" asp-route-learningModuleId="@Model.LearningModuleId" asp-route-courseId="@courseId" class="btn btn-primary">Dodaj novu aktivnost</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th class="hide-on-mobile">Datum početka</th>
+            <th class="hide-on-mobile">Datum završetka</th>
+            <th class="hide-on-mobile">Bodovi</th>
+            <th class="hide-on-mobile">Vrsta aktivnosti</th>
+            <th class="hide-on-mobile">Vrsta okruženja</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var activity in Model.Activities)
+        {
+            <tr>
+                <td>@activity.Activity.Name</td>
+                <td class="hide-on-mobile">@activity.BeginDate.ToShortDateString()</td>
+                <td class="hide-on-mobile">@activity.EndDate.ToShortDateString()</td>
+                <td class="hide-on-mobile">@activity.Points</td>
+                <td class="hide-on-mobile">@activity.Activity.ActivityType.Name</td>
+                <td class="hide-on-mobile">@activity.Activity.LearningEnvironment?.Name</td>
+                <td class="btnCol">
+                    <div class="btnRow">
+                        <a asp-action="Edit" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@activity.IdlmoduleActivity" asp-route-courseId="@courseId" asp-route-learningModuleId="@learningModuleId" class="btn btn-primary">Uredi</a>
+                        <a asp-action="Details" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@activity.IdlmoduleActivity" asp-route-courseId="@courseId" asp-route-learningModuleId="@learningModuleId" class="btn btn-primary">Detalji</a>
+                    </div>
+                    <div class="btnRow">
+                        <a asp-action="Delete" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@activity.IdlmoduleActivity" asp-route-courseId="@courseId" asp-route-learningModuleId="@learningModuleId" class="btn btn-danger">Izbriši</a>
+                        <a asp-controller="STEMTestingActivity"
+                           asp-action="Index"
+                           asp-route-activityId="@activity.Activity.Idactivity"
+                           asp-route-courseId="@courseId"
+                           asp-route-learningModuleId="@learningModuleId"
+                           asp-route-sourceController="@ViewBag.SourceController"
+                           class="btn btn-info">Postavke</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

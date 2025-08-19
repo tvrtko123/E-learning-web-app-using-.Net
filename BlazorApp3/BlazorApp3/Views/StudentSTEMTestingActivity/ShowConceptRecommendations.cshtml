@@ -1,0 +1,111 @@
+﻿@{
+    var recs = ViewBag.ConceptRecommendations as List<ConceptRecommendationViewModel>;
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    decimal yP = ViewBag.Yp;
+}
+
+@if (recs != null && recs.Count > 0)
+{
+    <h3>Preporuke za učenje</h3>
+    <a asp-action="Index" asp-route-activityId="@activityId" asp-route-courseId="@courseId" asp-route-learningModuleId="@learningModuleId" class="btn btn-secondary mb-3">Natrag</a>
+    <table class="table table-bordered text-center" style="width: 80%; margin: auto;">
+        <thead class="table-light">
+            <tr>
+                <th>Koncept</th>
+                <th>Usvojenosti</th>
+                <th>Materijali</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rec in recs)
+            {
+                <tr>
+                    <td>@rec.ConceptName</td>
+                    <td>
+                        <div class="progress mx-auto" style="height: 20px; width: 150px;">
+                            <div class="progress-bar bg-@rec.BarColor"
+                                 role="progressbar"
+                                 style="width: @(rec.MasteryPercentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%;"
+                                 aria-valuenow="@rec.MasteryPercentage"
+                                 aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9em; margin-top: 2px;">
+                            @Math.Round(rec.MasteryPercentage, 1)%
+                        </div>
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(rec.FileName))
+                        {
+                            <a href="~/uploads/@rec.FileName" download="@rec.FileName">
+                                <i class="bi bi-download"></i>
+                            </a>
+                        }
+                        else
+                        {
+                            <span>Nema materijala</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="row justify-content-center mt-3">
+        <div class="col-12 col-md-10 col-lg-8">
+            @if (yP < 0.50m)
+            {
+                <p>
+                    Vaši dosadašnji rezultati rješavanja zadataka u ovoj provjeri ukazuju <b>da niste na dovoljnoj razini usvojili koncepte</b> povezane sa zadacima u ovoj provjeri. Kako biste bili uspješniji u rješavanju zadataka u ovoj provjeri predlažemo Vam sljedeće mogućnosti:
+                </p>
+                <ol>
+                    <li>
+                        <b>zajedno s nekim od kolegica i kolega</b> koji su Vam slični po stilu učenja (popis potencijalnih suradnika možete vidjeti odabirom linka <a href="/vas-link-za-stil-ucenja">Moj stil učenja</a>) <b>prođite kroz sadržaje</b> koje obuhvaćaju zadaci u ovoj provjeri. Zajednički rad Vam može pomoći u usvajanju koncepata odnosno ishoda učenja,
+                    </li>
+                    <li>
+                        <b>samostalno ponovite sadržaje koristeći pisane materijale u PDF formatu dostupne uz koncepte</b> prije daljnjeg rješavanja zadataka kako biste pokušali uspješno savladati koncepte.
+                    </li>
+                </ol>
+            }
+            else if (yP < 0.70m)
+            {
+                <p>
+                    Vaši dosadašnji rezultati rješavanja zadataka u ovoj provjeri ukazuju <b>da je potreban dodatni rad kako biste usvojili koncepte</b> povezane sa zadacima u ovoj provjeri. Kako biste bili uspješniji u rješavanju zadataka u ovoj provjeri predlažemo Vam sljedeće mogućnosti:
+                </p>
+                <ol>
+                    <li>
+                        <b>samostalno ponovite sadržaje koristeći pisane materijale u PDF formatu dostupne uz koncepte</b> prije daljnjeg rješavanja zadataka kako biste pokušali uspješno savladati koncepte,
+                    </li>
+                    <li>
+                        <b>riješite još zadataka</b> kako biste dodatno potvrdili odnosno poboljšali usvojenost koncepata i usvojenost ishoda učenja na zadovoljavajućoj razini.
+                    </li>
+                </ol>
+            }
+            else if (yP < 0.90m)
+            {
+                <p>
+                    Vaši dosadašnji rezultati rješavanja zadataka u ovoj provjeri ukazuju <b>da ste na prihvatljivoj razini usvojili koncepte</b> povezane sa zadacima u ovoj provjeri. Kako biste bili još uspješniji u rješavanju zadataka u ovoj provjeri predlažemo Vam sljedeće mogućnosti:
+                </p>
+                <ol>
+                    <li>
+                        <b>riješite još zadataka</b> kako biste dodatno potvrdili odnosno poboljšali usvojenost koncepata i usvojenost ishoda učenja na zadovoljavajućoj razini,
+                    </li>
+                    <li>
+                        <b>ukoliko ste osobno zadovoljni postignutim rezultatima prijeđete na rješavanje drugog skupa zadataka</b>.
+                    </li>
+                </ol>
+            }
+            else
+            {
+                <p>
+                    **Čestitamo**, Vaši dosadašnji rezultati ukazuju <b>da ste usvojili koncepte</b> povezane sa zadacima u ovoj provjeri. Želimo Vam da i u svladavanju preostalih sadržaja i usvajanju svih koncepata i ishoda učenja budete barem ovoliko uspješni.
+                </p>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <p>Nemamo preporuka za prikaz.</p>
+}

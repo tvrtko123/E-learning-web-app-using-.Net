@@ -1,0 +1,40 @@
+﻿@model BlazorApp3.Models.LearningModuleConcept
+
+@{
+    ViewData["Title"] = "Kreiraj koncept";
+    var courseId = ViewBag.CourseId;
+    var moduleId = ViewBag.ModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Kreiraj koncept</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="moduleId" value="@moduleId" />
+            <input type="hidden" name="courseId" value="@courseId" />
+            <input type="hidden" name="sourceController" value="@sourceController" />
+            <input type="hidden" asp-for="Lmid" value="@ViewBag.ModuleId" />
+
+            <div class="form-group">
+                <label asp-for="ConceptName">Naziv</label>
+                <input asp-for="ConceptName" class="form-control" />
+                <span asp-validation-for="ConceptName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Učitaj datoteku</label>
+                <input type="file" name="file" class="form-control" accept=".pdf" />
+                <small class="form-text text-muted">Dozvoljene samo PDF datoteke.</small>
+            </div>
+            <br />
+            <a class="btn btn-secondary" asp-controller="LearningModulesConcepts" asp-action="Index"
+               asp-route-sourceController="@sourceController" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId">
+                Otkaži
+            </a>
+            <button type="submit" class="btn btn-primary">Spremi</button>
+        </form>
+    </div>
+</div>

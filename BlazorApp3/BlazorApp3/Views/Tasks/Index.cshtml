@@ -1,0 +1,105 @@
+﻿@model IEnumerable<BlazorApp3.Models.TATasks>
+
+@{
+    ViewData["Title"] = "Zadatci";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Zadatci</h1>
+
+<hr />
+
+<div>
+    <a asp-controller="STEMTestingActivity"
+       asp-action="Index"
+       asp-route-activityId="@ViewBag.ActivityId"
+       asp-route-courseId="@ViewBag.CourseId"
+       asp-route-learningModuleId="@ViewBag.LearningModuleId"
+       asp-route-sourceController="@ViewBag.SourceController"
+       class="btn btn-secondary">Natrag</a>
+
+    <a asp-action="Create"
+       asp-route-stemTestingActivityId="@ViewBag.StemTestingActivityId"
+       asp-route-activityId="@ViewBag.ActivityId"
+       asp-route-courseId="@ViewBag.CourseId"
+       asp-route-learningModuleId="@ViewBag.LearningModuleId"
+       asp-route-sourceController="@ViewBag.SourceController"
+       class="btn btn-primary">
+        Dodaj zadatak
+    </a>
+</div>
+
+<br />
+
+@if (!Model.Any())
+{
+    <p>Nema definiranih zadataka.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Naziv</th>
+                <th class="hide-on-mobile">Aktivan</th>
+                <th class="hide-on-mobile">Tekst zadatka</th>
+                <th class="hide-on-mobile">Slika</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var taTask in Model)
+            {
+                <tr>
+                    <td>@taTask.Task.TaskName</td>
+                    <td class="hide-on-mobile">@(taTask.Task.ActiveTask ? "Da" : "Ne")</td>
+                    <td class="hide-on-mobile">@taTask.Task.TaskText</td>
+                    <td class="hide-on-mobile">@taTask.Task.FigureName</td>
+                    <td class="btnCol">
+                        <div class="btnRow">
+                            <a asp-action="Edit"
+                               asp-route-id="@taTask.IDTATask"
+                               asp-route-stemTestingActivityId="@taTask.STEMTA_ID"
+                               asp-route-activityId="@ViewBag.ActivityId"
+                               asp-route-courseId="@ViewBag.CourseId"
+                               asp-route-learningModuleId="@ViewBag.LearningModuleId"
+                               asp-route-sourceController="@ViewBag.SourceController"
+                               class="btn btn-primary">Uredi</a>
+                            <a asp-action="Details"
+                               asp-route-id="@taTask.IDTATask"
+                               asp-route-stemTestingActivityId="@taTask.STEMTA_ID"
+                               asp-route-activityId="@ViewBag.ActivityId"
+                               asp-route-courseId="@ViewBag.CourseId"
+                               asp-route-learningModuleId="@ViewBag.LearningModuleId"
+                               asp-route-sourceController="@ViewBag.SourceController"
+                               class="btn btn-primary">Detalji</a>
+                        </div>
+                        <div class="btnRow">
+                            <a asp-action="Delete" asp-route-id="@taTask.IDTATask"
+                               asp-route-stemTestingActivityId="@ViewBag.STEMTestingActivityId"
+                               asp-route-activityId="@ViewBag.ActivityId"
+                               asp-route-courseId="@ViewBag.CourseId"
+                               asp-route-learningModuleId="@ViewBag.LearningModuleId"
+                               asp-route-sourceController="@ViewBag.SourceController"
+                               class="btn btn-danger">Izbriši</a>
+                            <a asp-action="Index" asp-controller="Subtasks"
+                               asp-route-taskId="@taTask.IDTATask"
+                               asp-route-stemTestingActivityId="@ViewBag.STEMTestingActivityId"
+                               asp-route-activityId="@ViewBag.ActivityId"
+                               asp-route-courseId="@ViewBag.CourseId"
+                               asp-route-learningModuleId="@ViewBag.LearningModuleId"
+                               asp-route-sourceController="@ViewBag.SourceController"
+                               class="btn btn-info">Podzadatci</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

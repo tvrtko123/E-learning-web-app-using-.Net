@@ -1,0 +1,84 @@
+﻿@model IEnumerable<BlazorApp3.Models.Student>
+
+@{
+    ViewData["Title"] = "Dodaj studenta";
+    var courseId = (int)ViewData["CourseId"];
+    var sourceController = ViewBag.SourceController;
+    var paginationModel = new
+    {
+        Page = ViewBag.Page ?? 1,
+        TotalPages = ViewBag.TotalPages ?? 1,
+        SearchString = ViewBag.SearchString ?? "",
+        SortOrder = "",
+        BaseUrl = Url.Action("AddExistingStudent", new { id = ViewBag.CourseId}),
+        SourceController = ViewBag.SourceController ?? ""
+    };
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Upiši postojećeg studenta</h1>
+
+<p>
+    <a class="btn btn-secondary" asp-action="EnrolledStudents" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@courseId">
+        Natrag
+    </a>
+</p>
+
+<p>
+    <form method="get" class="form-inline mb-2">
+        <div class="input-group" style="max-width: 600px;">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   placeholder="Pretraži..."
+                   class="form-control"
+                   aria-label="Search" />
+            <input type="hidden" name="id" value="@ViewBag.CourseId" />
+            <input type="hidden" value="@sourceController" name="sourceController" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Traži</button>
+                <a asp-action="AddExistingStudent" asp-route-sourceController="@ViewBag.SourceController" asp-route-id="@ViewBag.CourseId" class="btn btn-secondary">Očisti</a>
+            </div>
+        </div>
+    </form>
+</p>
+
+<table class="table" align="left">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Idstudent)</th>
+            <th>@Html.DisplayNameFor(model => model.Ime)</th>
+            <th>@Html.DisplayNameFor(model => model.Prezime)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => student.Idstudent)</td>
+                <td>@Html.DisplayFor(modelItem => student.Ime)</td>
+                <td>@Html.DisplayFor(modelItem => student.Prezime)</td>
+                <td>
+                    <form asp-action="EnrollStudent" method="post">
+                        <input type="hidden" name="courseId" value="@courseId" />
+                        <input type="hidden" name="studentId" value="@student.Idstudent" />
+                        <input type="hidden" value="@sourceController" name="sourceController" />
+                        <input type="hidden" name="searchString" value="@ViewBag.SearchString" />
+
+                        <button class="btn btn-primary" type="submit">Upiši</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Pagination Container -->
+@await Html.PartialAsync("_Pagination", paginationModel)

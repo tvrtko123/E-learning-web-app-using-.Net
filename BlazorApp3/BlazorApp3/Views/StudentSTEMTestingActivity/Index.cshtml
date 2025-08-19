@@ -1,0 +1,143 @@
+﻿@model BlazorApp3.Models.STEMTestingActivity
+
+@{
+    ViewData["Title"] = $"{Model.Activity.Name}";
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var activityId = ViewBag.ActivityId;
+    var tasks = ViewBag.Tasks as List<BlazorApp3.Models.TATasks>;
+    var attemptsMade = ViewBag.AttemptsMade;
+    var maxAttempts = ViewBag.MaxAttempts;
+    var previousAttempts = ViewBag.PreviousAttempts as List<BlazorApp3.Models.StudentSTEMAttempt>;
+    bool disableStart = attemptsMade >= maxAttempts && !(ViewBag.HasActiveAttempt ?? false);
+}
+
+<h2>@Model.Activity.Name</h2>
+<hr />
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (ViewBag.NoTasksMessage != null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.NoTasksMessage
+    </div>
+}
+
+else
+{
+    <p><strong>Iskorišteno pokušaja:</strong> @attemptsMade / @maxAttempts</p>
+
+    @* <table class="table"> *@
+    @*     <thead> *@
+    @*         <tr> *@
+    @*             <th>Task Name</th> *@
+    @*             <th>Attempts</th> *@
+    @*             <th>Status</th> *@
+    @*         </tr> *@
+    @*     </thead> *@
+    @*     <tbody> *@
+    @*         @foreach (var task in tasks) *@
+    @*         { *@
+    @*             <tr> *@
+    @*                 <td>@task.Task.TaskName</td> *@
+    @*                 <td>@task.NoAttempts</td> *@
+    @*                 <td>@(task.Task.ActiveTask ? "Active" : "Inactive")</td> *@
+    @*             </tr> *@
+    @*         } *@
+    @*     </tbody> *@
+    @* </table> *@
+
+    <p>
+        <a class="btn btn-secondary"
+           asp-controller="StudentLearningModulesActivities"
+           asp-action="Index"
+           asp-route-courseId="@courseId"
+           asp-route-learningModuleId="@learningModuleId">
+            Natrag
+        </a>
+        @if (attemptsMade >= maxAttempts && disableStart)
+        {
+            <button class="btn btn-secondary" disabled>Započni</button>
+        }
+        else
+        {
+            <a class="btn btn-primary"
+            asp-controller="StudentSTEMTestingActivity"
+            asp-action="CheckPassword"
+            asp-route-activityId="@activityId"
+            asp-route-courseId="@courseId"
+            asp-route-learningModuleId="@learningModuleId">
+                Započni
+            </a>
+        }
+    </p>
+
+    @if (previousAttempts != null && previousAttempts.Any())
+    {
+        <a class="btn btn-info mb-3"
+           asp-controller="StudentSTEMTestingActivity"
+           asp-action="ShowConceptRecommendations"
+           asp-route-activityId="@activityId"
+           asp-route-courseId="@courseId"
+           asp-route-learningModuleId="@learningModuleId">
+            Koncepti
+        </a>
+
+        <h3 class="text-center">Prethodni pokušaji</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Rezultat</th>
+                    <th class="hide-on-mobile">Početak</th>
+                    <th class="hide-on-mobile">Kraj</th>
+                    <th>Trajanje</th>
+                    @if (Model.AllowViewResults)
+                    {
+                        <th></th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var attempt in previousAttempts)
+                {
+                    var duration = attempt.AttemptDate - attempt.StartTime;
+                    <tr>
+                        <td>@attempt.AttemptNumber</td>
+                        <td>
+                            @(attempt.TeacherScoreOverride != null
+                                ? $"{attempt.TeacherScoreOverride} (Nastavnik)"
+                                : attempt.Score.ToString())
+                        </td>
+                        <td class="hide-on-mobile">@attempt.StartTime?.ToLocalTime().ToString("g")</td>
+                        <td class="hide-on-mobile">@attempt.AttemptDate.ToLocalTime().ToString("g")</td>
+                        <td>@(duration?.ToString(@"hh\:mm\:ss"))</td>
+                        @if (Model.AllowViewResults)
+                        {
+                            <td>
+                                <!-- Button to View Results -->
+                                <a class="btn btn-info"
+                                   asp-controller="StudentSTEMTestingActivity"
+                                   asp-action="ViewResults"
+                                   asp-route-attemptId="@attempt.IDAttempt"
+                                   asp-route-activityId="@activityId"
+                                   asp-route-courseId="@courseId"
+                                   asp-route-learningModuleId="@learningModuleId">
+                                    Pregledaj
+                                </a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

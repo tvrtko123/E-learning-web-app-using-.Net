@@ -1,0 +1,67 @@
+﻿@model BlazorApp3.ViewModels.StudentCourseDetailViewModel
+
+@{
+    ViewData["Title"] = $"Ocjene - {Model.CourseName}";
+    var sourceController = ViewBag.SourceController as string;
+    var courseId = ViewBag.CourseId as int? ?? 0;
+}
+
+<h2>@Model.CourseName</h2>
+<hr />
+
+@if (sourceController != null)
+{
+    <a asp-controller="StudentCourses"
+       asp-action="EnrolledStudents"
+       asp-route-id="@courseId"
+       asp-route-sourceController="@sourceController"
+       class="btn btn-secondary">
+        Natrag
+    </a>
+}
+else
+{
+    <a asp-controller="StudentScore"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Natrag
+    </a>
+}
+
+@if (!string.IsNullOrEmpty(Model.StudentId))
+{
+    <h3 style ="margin-top: 10px;">@Model.StudentIme @Model.StudentPrezime</h3>
+    <p style="color: darkgray; font-size: small;">@Model.StudentId</p>
+}
+
+<h3>Ocjene</h3>
+<table class="table" style="margin-left: 0;">
+    <thead>
+        <tr>
+            <th>Stavka ocjene</th>
+            <th>Ocjena</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var activity in Model.Activities)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="TeacherSTEMReview"
+                       asp-action="Attempts"
+                       asp-route-studentId="@ViewBag.StudentId"
+                       asp-route-stemTestingActivityId="@ViewBag.StemTestingActivityId"
+                       asp-route-activityId="@ViewBag.ActivityId"
+                       asp-route-courseId="@courseId"
+                       asp-route-learningModuleId="@ViewBag.LearningModuleId"
+                       asp-route-sourceController="@sourceController"
+                       asp-route-returnTo="StudentScore"
+                       class="btn btn-outline-primary btn-sm">
+                        @activity.ActivityName
+                    </a>
+                </td>
+                <td>@activity.Score</td>
+            </tr>
+        }
+    </tbody>
+</table>

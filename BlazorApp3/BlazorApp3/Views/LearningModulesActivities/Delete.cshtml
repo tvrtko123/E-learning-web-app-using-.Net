@@ -1,0 +1,31 @@
+﻿@model BlazorApp3.Models.LmoduleActivity
+
+@{
+    ViewData["Title"] = "Izbriši aktivnost";
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h1>Jeste li sigurni da želite izbrisati aktivnost?</h1>
+<hr />
+<div>
+    <p><strong>Naziv:</strong>@Model.Activity.Name</p>
+    <p><strong>Opis:</strong> @Model.Activity.Description</p>
+    <p><strong>Tip aktivnosti:</strong> @Model.Activity.ActivityType.Name</p>
+    <p><strong>Okruženje:</strong> @Model.Activity.LearningEnvironment?.Name</p>
+    <p><strong>Rang:</strong> @Model.Rank</p>
+    <p><strong>Bodovi:</strong> @Model.Points</p>
+    <p><strong>Datum početka:</strong> @Model.BeginDate.ToShortDateString()</p>
+    <p><strong>Datum kraja:</strong> @Model.EndDate.ToShortDateString()</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.IdlmoduleActivity" />
+    <input type="hidden" name="learningModuleId" value="@learningModuleId" />
+    <input type="hidden" name="courseId" value="@courseId" />
+    <input type="hidden" value="@sourceController" name="sourceController" />
+    <br />
+    <a asp-action="Index" asp-route-sourceController="@ViewBag.SourceController" asp-route-learningModuleId="@learningModuleId" asp-route-courseId="@courseId" class="btn btn-secondary">Otkaži</a>
+    <button type="submit" class="btn btn-danger">Izbriši</button>
+</form>

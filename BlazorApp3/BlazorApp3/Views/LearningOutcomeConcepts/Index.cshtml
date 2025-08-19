@@ -1,0 +1,58 @@
+﻿@model IEnumerable<BlazorApp3.Models.ConceptsLMLearningOutcome>
+
+@{
+    ViewData["Title"] = "Koncepti";
+    var learningOutcomeId = ViewBag.LearningOutcomeId;
+    var moduleId = ViewBag.ModuleId;
+    var courseId = ViewBag.CourseId;
+    var sourceController = ViewBag.SourceController;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<h1>Koncepti pridruženi ishodu učenja "@ViewData["LearningOutcomeName"]"</h1>
+<hr />
+<p>
+    <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningOutcomes" asp-action="Index" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId">Natrag</a>
+    <a class="btn btn-primary" asp-route-sourceController="@ViewBag.SourceController" asp-controller="LearningOutcomeConcepts" asp-action="Create" asp-route-learningOutcomeId="@learningOutcomeId" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId">Pridruži koncept</a>
+</p>
+
+<table class="table" align="left">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Ponder</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var assignment in Model)
+        {
+            <tr>
+                <td>@assignment.LearningModuleConcept.ConceptName</td>
+                <td>@assignment.PonderLo</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@assignment.IdconceptsLMLearningOutcomes"
+                       asp-route-learningOutcomeId="@learningOutcomeId"
+                       asp-route-moduleId="@moduleId"
+                       asp-route-courseId="@courseId"
+                       asp-route-sourceController="@ViewBag.SourceController"
+                       class="btn btn-primary">Uredi</a>
+                    <a asp-action="Delete"
+                       asp-route-id="@assignment.IdconceptsLMLearningOutcomes"
+                       asp-route-learningOutcomeId="@learningOutcomeId"
+                       asp-route-moduleId="@moduleId"
+                       asp-route-courseId="@courseId"
+                       asp-route-sourceController="@ViewBag.SourceController"
+                       class="btn btn-danger">Ukloni</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

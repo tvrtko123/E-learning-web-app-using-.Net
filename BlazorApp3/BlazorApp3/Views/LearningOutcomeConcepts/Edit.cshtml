@@ -1,0 +1,30 @@
+﻿@model BlazorApp3.Models.ConceptsLMLearningOutcome
+
+@{
+    ViewData["Title"] = "Uredi koncept";
+    var learningOutcomeId = ViewBag.LearningOutcomeId;
+    var moduleId = ViewBag.ModuleId;
+    var courseId = ViewBag.CourseId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h2>Uredi koncept</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <input type="hidden" name="learningOutcomeId" value="@ViewBag.LearningOutcomeId" />
+            <input type="hidden" name="moduleId" value="@ViewBag.ModuleId" />
+            <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
+            <input type="hidden" value="@ViewBag.SourceController" name="sourceController" />
+
+            <div class="form-group">
+                <label for="ponderLo">Ponder</label>
+                <input type="number" id="ponderLo" name="ponderLo" class="form-control" step="0.1" min="0" max="100" value="@Model.PonderLo" />
+            </div>
+            <br />
+            <a class="btn btn-secondary" asp-route-sourceController="@ViewBag.SourceController" asp-action="Index" asp-route-learningOutcomeId="@learningOutcomeId" asp-route-moduleId="@moduleId" asp-route-courseId="@courseId">Otkaži</a>
+            <button type="submit" class="btn btn-primary">Spremi</button>
+        </form>
+    </div>
+</div>

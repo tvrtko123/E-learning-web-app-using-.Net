@@ -1,0 +1,102 @@
+﻿@model BlazorApp3.ViewModels.StudentEditViewModel
+@{
+    ViewData["Title"] = "Uredi profil";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<h1>Uredi profil</h1>
+<hr />
+<form asp-action="Edit" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Iduser" />
+
+    <div class="form-group">
+        <label asp-for="Ime" class="control-label">Ime</label>
+        <input asp-for="Ime" class="form-control" />
+        <span asp-validation-for="Ime" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Prezime" class="control-label">Prezime</label>
+        <input asp-for="Prezime" class="form-control" />
+        <span asp-validation-for="Prezime" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email" class="control-label">E-mail</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <button type="button" class="btn btn-warning" id="togglePasswordFields">Promijeni lozinku</button>
+    </div>
+
+    <div id="passwordFields" style="display: none;">
+        <div class="form-group mt-3">
+            <label asp-for="NewPassword">Nova lozinka</label>
+            <div class="input-group">
+                <input asp-for="NewPassword" type="password" class="form-control" id="NewPassword" />
+                <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('NewPassword', this)">
+                    <i class="fa fa-eye"></i>
+                </button>
+            </div>
+            <span asp-validation-for="NewPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label asp-for="ConfirmPassword">Potvrdi lozinku</label>
+            <div class="input-group">
+                <input asp-for="ConfirmPassword" type="password" class="form-control" id="ConfirmPassword" />
+                <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('ConfirmPassword', this)">
+                    <i class="fa fa-eye"></i>
+                </button>
+            </div>
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+    </div>
+
+    <br />
+    <div class="form-group">
+        <a class="btn btn-secondary" asp-action="Index">Otkaži</a>
+        <button type="submit" class="btn btn-primary">Spremi</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function togglePassword(fieldId, button) {
+            const field = document.getElementById(fieldId);
+            const icon = button.querySelector("i");
+
+            if (field.type === "password") {
+                field.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                field.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+        $(document).ready(function () {
+            // Validation updates instantly while typing
+            $("#NewPassword, #ConfirmPassword").on("input", function () {
+                $("#ConfirmPassword").valid();
+            });
+
+            // Toggle password fields visibility
+            $("#togglePasswordFields").click(function () {
+                $("#passwordFields").toggle();
+            });
+        });
+    </script>
+}

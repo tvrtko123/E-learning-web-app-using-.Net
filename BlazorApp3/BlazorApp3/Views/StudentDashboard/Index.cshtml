@@ -1,0 +1,82 @@
+﻿@model IEnumerable<BlazorApp3.Models.Course>
+
+@{
+    ViewData["Title"] = "Moji Kolegiji";
+    var paginationModel = new
+    {
+        Page = ViewBag.Page ?? 1,
+        TotalPages = ViewBag.TotalPages ?? 1,
+        SearchString = ViewBag.SearchString ?? "",
+        SourceController = ViewBag.SourceController ?? "",
+        SortOrder = ViewBag.CurrentSortOrder ?? "name_asc",
+        BaseUrl = Url.Action("Index")
+    };
+}
+
+<h1>Moji Kolegiji</h1>
+<hr />
+
+<p>
+    <form method="get" class="form-inline mb-2">
+        <div class="input-group" style="max-width: 600px;">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   placeholder="Pretraži..."
+                   class="form-control"
+                   aria-label="Search" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Traži</button>
+                <a asp-action="Index" class="btn btn-secondary">Očisti</a>
+            </div>
+        </div>
+    </form>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index"
+                   asp-route-page="@ViewBag.Page"
+                   asp-route-searchString="@ViewBag.SearchString"
+                   asp-route-sortOrder="@(ViewBag.CurrentSortOrder == "name_asc" ? "name_desc" : "name_asc")">
+                    Naziv
+                </a>
+                @if (ViewBag.CurrentSortOrder == "name_asc")
+                {
+                    <span>&#9660;</span>
+                }
+                else if (ViewBag.CurrentSortOrder == "name_desc")
+                {
+                    <span>&#9650;</span>
+                }
+            </th>
+            @* <th class="hide-on-mobile">Datum početka</th> *@
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="max-width: 240px;">
+                    @Html.DisplayFor(modelItem => item.CourseName)
+                </td>
+                @* <td> *@
+                @*     @Html.DisplayFor(modelItem => item.BeginDate) *@
+                @* </td> *@
+                <td class="btnCol">
+                    <div class="btnRow">
+                        <a class="btn btn-primary" asp-action="Details" asp-route-id="@item.Idcourse">Detalji</a>
+                    </div>
+                    <div class="btnRow">
+                        <a href="@Url.Action("Index", "StudentLearningModules", new { courseId = item.Idcourse })" class="btn btn-info">Moduli</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("_Pagination", paginationModel)

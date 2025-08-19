@@ -1,0 +1,62 @@
+﻿@model BlazorApp3.ViewModels.TaskCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Task";
+    var stemTestingActivityId = ViewBag.StemTestingActivityId;
+    var activityId = ViewBag.ActivityId;
+    var courseId = ViewBag.CourseId;
+    var learningModuleId = ViewBag.LearningModuleId;
+    var sourceController = ViewBag.SourceController;
+}
+
+<h2>Dodaj zadatak</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="@stemTestingActivityId" />
+            <input type="hidden" asp-for="@activityId" />
+            <input type="hidden" asp-for="@courseId" />
+            <input type="hidden" asp-for="@learningModuleId" />
+            <input type="hidden" asp-for="@sourceController" />
+
+            <div class="form-group">
+                <label asp-for="TaskName" class="control-label">Naziv</label>
+                <input asp-for="TaskName" class="form-control" />
+                <span asp-validation-for="TaskName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TaskText" class="control-label">Tekst zadatka</label>
+                <textarea asp-for="TaskText" class="form-control"></textarea>
+                <span asp-validation-for="TaskText" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Image" class="control-label">Slika</label>
+                <input asp-for="Image" type="file" class="form-control" />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ActiveTask" class="control-label">Aktivan</label>
+                <input asp-for="ActiveTask" type="checkbox" class="form-check-input" />
+                <span asp-validation-for="ActiveTask" class="text-danger"></span>
+            </div>
+            <br />
+            <a asp-action="Index"
+                asp-route-stemTestingActivityId="@ViewBag.StemTestingActivityId"
+                asp-route-activityId="@ViewBag.ActivityId"
+                asp-route-courseId="@ViewBag.CourseId"
+                asp-route-learningModuleId="@ViewBag.LearningModuleId"
+               asp-route-sourceController="@ViewBag.SourceController"
+                class="btn btn-secondary">
+                Otkaži
+            </a>
+            <button type="submit" class="btn btn-primary">Dodaj</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+ 

@@ -1,0 +1,64 @@
+﻿@{
+    var isTeacher = Context.Request.Cookies["IsTeacher"] == "true";
+    var isAdmin = Context.Request.Cookies["IsAdmin"] == "true";
+    var userId = Context.Request.Cookies["userId"];
+}
+
+
+<nav class="navbar navbar-expand-lg" style="background-color: #007bff;">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="/">Elars</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/">Naslovnica</a>
+                </li>
+                @if (!isTeacher && !isAdmin && userId != null)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="StudentDashboard" asp-action="Index">Moji Kolegiji</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="StudentScore" asp-action="Index">Ocjene</a>
+                    </li>
+                }
+                @if (isTeacher)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="TeacherCourses" asp-action="Index">Moji kolegiji</a>
+                    </li>
+                }                
+                @if (isAdmin)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/Students">Studenti</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/Courses">Svi kolegiji</a>
+                    </li>
+                }
+                @if (userId != null)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-controller="Profile" asp-action="Index">Moj profil</a>
+                    </li>
+                    <li class="nav-item">
+                        <form asp-controller="Accounts" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link nav-link">Odjava</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/Accounts/Login">Prijava</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,16 @@
+﻿<p>
+    <form method="get" class="form-inline mb-2">
+        <div class="input-group" style="max-width: 600px;">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   placeholder="Pretraži..."
+                   class="form-control"
+                   aria-label="Search" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Traži</button>
+                <a asp-action="Index" class="btn btn-secondary">Očisti</a>
+            </div>
+        </div>
+    </form>
+</p>

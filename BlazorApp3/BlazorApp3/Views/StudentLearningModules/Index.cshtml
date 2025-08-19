@@ -1,0 +1,59 @@
+﻿@model List<BlazorApp3.Models.LearningModule>
+
+@{
+    var courseId = ViewBag.CourseId;
+    var courseName = ViewData["CourseName"] as string;
+    ViewData["Title"] = courseName;
+    var searchString = ViewBag.SearchString as string;
+    var paginationModel = new
+    {
+        Page = ViewBag.Page ?? 1,
+        TotalPages = ViewBag.TotalPages ?? 1,
+        SearchString = ViewBag.SearchString ?? "",
+        SortOrder = "",
+        BaseUrl = Url.Action("Index"),
+        SourceController = ViewBag.SourceController ?? ""
+    };
+}
+
+<h1>Moduli kolegija @courseName</h1>
+
+<p>
+    <a class="btn btn-secondary" asp-controller="StudentDashboard" asp-action="Index">Natrag na kolegije</a>
+</p>
+
+<p>
+    <form method="get" class="form-inline mb-2">
+        <div class="input-group" style="max-width: 600px;">
+            <input type="text"
+                   name="searchString"
+                   value="@searchString"
+                   placeholder="Pretraži..."
+                   class="form-control"
+                   aria-label="Search" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Traži</button>
+                <a asp-action="Index" asp-route-courseId="@courseId" class="btn btn-secondary">Očisti</a>
+            </div>
+        </div>
+    </form>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Modul učenja</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var module in Model)
+        {
+            var courseModule = module.CourseLmodules.FirstOrDefault(clm => clm.CourseId == (int)courseId);
+            <tr>
+                <td><a asp-controller="StudentLearningModulesActivities" asp-action="Index" asp-route-learningModuleId="@module.IdlearningModule" asp-route-courseId="@courseId">@module.Name</a></td>              
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("_Pagination", paginationModel)

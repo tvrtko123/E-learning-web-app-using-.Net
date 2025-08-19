@@ -1,0 +1,119 @@
+﻿@model BlazorApp3.ViewModels.StudentEditViewModel
+
+@{
+    ViewData["Title"] = "Uredi studenta";
+}
+
+<h1>Uredi studenta</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- User Fields -->
+            <div class="form-group">
+                <label asp-for="Iduser" class="control-label">Korisničko ime</label>
+                <input asp-for="Iduser" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label">E-mail</label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ime" class="control-label"></label>
+                <input asp-for="Ime" class="form-control" />
+                <span asp-validation-for="Ime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Prezime" class="control-label"></label>
+                <input asp-for="Prezime" class="form-control" />
+                <span asp-validation-for="Prezime" class="text-danger"></span>
+            </div>
+
+            <!-- Student Fields -->
+            <div class="form-group">
+                <label for="SexId">Spol</label>
+                <select asp-for="SexId" asp-items="ViewBag.Sexes" class="form-control" style="cursor: pointer;" required></select>
+                <span asp-validation-for="SexId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="StudyProgrammeId">Studijski program</label>
+                <select asp-for="StudyProgrammeId" asp-items="ViewBag.StudyProgrammes" class="form-control" style="cursor: pointer;" required></select>
+                <span asp-validation-for="StudyProgrammeId" class="text-danger"></span>
+            </div>
+
+            <!-- Change Password Toggle -->
+            <div class="form-group">
+                <button type="button" class="btn btn-warning" id="togglePasswordFields" style="margin-top: 4px;">Promjena lozinke</button>
+            </div>
+
+            <div id="passwordFields" style="display: none;">
+                <div class="form-group">
+                    <label asp-for="NewPassword" class="control-label">Šifra</label>
+                    <div class="input-group">
+                        <input asp-for="NewPassword" type="password" class="form-control" id="NewPassword" />
+                        <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('NewPassword', this)">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="NewPassword" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword" class="control-label">Potvrdite šifru</label>
+                    <div class="input-group">
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" id="ConfirmPassword" />
+                        <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('ConfirmPassword', this)">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <br />
+            <p>
+                <a class="btn btn-secondary" asp-action="Index">Otkaži</a>
+                <button type="submit" class="btn btn-primary">Spremi</button>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<script>
+    function togglePassword(fieldId, button) {
+        let field = document.getElementById(fieldId);
+        let icon = button.querySelector("i");
+
+        if (field.type === "password") {
+            field.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            field.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+
+    $(document).ready(function () {
+        // Validation updates instantly while typing
+        $("#NewPassword, #ConfirmPassword").on("input", function () {
+            $("#ConfirmPassword").valid();
+        });
+
+        // Toggle password fields visibility
+        $("#togglePasswordFields").click(function () {
+            $("#passwordFields").toggle();
+        });
+    });
+</script>
